@@ -4,22 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
   <title>O meu projeto PAP</title>
 
   <style>
-    @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap");
-
-    :root {
-      --azul: #2f72d5;
-      --azul-escuro: #063c91;
-      --azul-claro: #159bd4;
-      --roxo: #9146f4;
-      --lavanda: #c2c8fa;
-      --branco: #ffffff;
-      --preto: #071426;
-    }
-
     * {
       margin: 0;
       padding: 0;
@@ -31,30 +18,35 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      background: #286ed2;
       font-family: Arial, Helvetica, sans-serif;
-      background: var(--azul-escuro);
     }
 
     button {
       border: 0;
-      font: inherit;
       cursor: pointer;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
-    /* Todas as páginas ocupam o ecrã inteiro */
+    /*
+      Coloca estes dois ficheiros na mesma pasta do index.html:
+
+      1.webp = imagem principal enviada
+      2.png  = imagem do menu "Seguimos no caminho..."
+    */
+
     .pagina {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100vh;
-      overflow-y: auto;
-      overflow-x: hidden;
+      overflow: hidden;
       visibility: hidden;
       opacity: 0;
       transform: translateX(100%);
       transition:
         transform 0.75s cubic-bezier(0.77, 0, 0.18, 1),
-        opacity 0.4s ease,
+        opacity 0.35s ease,
         visibility 0.75s;
       z-index: 1;
     }
@@ -63,25 +55,66 @@
       visibility: visible;
       opacity: 1;
       transform: translateX(0);
-      z-index: 3;
+      z-index: 5;
     }
 
     .pagina.sai {
       visibility: visible;
       opacity: 1;
       transform: translateX(-100%);
-      z-index: 2;
+      z-index: 4;
     }
 
-    /* Botão dos três traços */
+    /*
+      Cada página usa a imagem original enviada como fundo.
+      A imagem 1.webp contém as quatro partes do design original.
+    */
+
+    .pagina-inicio {
+      background-image: url("1.webp");
+      background-size: 100% 400%;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-color: #083c98;
+    }
+
+    .pagina-projeto {
+      background-image: url("1.webp");
+      background-size: 100% 400%;
+      background-position: center 33.333%;
+      background-repeat: no-repeat;
+      background-color: #08499f;
+    }
+
+    .pagina-materiais {
+      background-image: url("1.webp");
+      background-size: 100% 400%;
+      background-position: center 66.666%;
+      background-repeat: no-repeat;
+      background-color: #0879c7;
+    }
+
+    .pagina-trabalho {
+      background-image: url("1.webp");
+      background-size: 100% 400%;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      background-color: #352771;
+    }
+
+    /*
+      Botão de menu com os três traços.
+      Mantém a posição semelhante à imagem enviada.
+    */
+
     .botao-menu {
       position: fixed;
-      top: 22px;
-      left: 22px;
-      z-index: 100;
-      width: 34px;
-      height: 30px;
-      padding: 3px;
+      top: 12px;
+      left: 8px;
+      z-index: 50;
+      width: 29px;
+      height: 25px;
+      padding: 2px 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -90,20 +123,19 @@
 
     .botao-menu span {
       display: block;
-      width: 29px;
-      height: 3px;
-      border-radius: 20px;
-      background: var(--preto);
+      width: 28px;
+      height: 2px;
+      background: #101010;
       transition: 0.3s ease;
     }
 
-    .pagina-capa .botao-menu span,
+    .pagina-inicio .botao-menu span,
     .pagina-trabalho .botao-menu span {
-      background: var(--branco);
+      background: #ffffff;
     }
 
     .botao-menu.aberto span:nth-child(1) {
-      transform: translateY(10px) rotate(45deg);
+      transform: translateY(9px) rotate(45deg);
     }
 
     .botao-menu.aberto span:nth-child(2) {
@@ -111,30 +143,64 @@
     }
 
     .botao-menu.aberto span:nth-child(3) {
-      transform: translateY(-10px) rotate(-45deg);
+      transform: translateY(-9px) rotate(-45deg);
     }
 
     /*
-      MENU CONTEXTUAL EM ECRÃ INTEIRO
-
-      Esta é a primeira página contextual:
-      lado esquerdo lavanda com "Seguimos no caminho..."
-      lado direito azul com os três botões.
+      Botões transparentes por cima da capa original.
+      Assim, o design da imagem mantém-se intacto.
     */
+
+    .botao-capa {
+      position: absolute;
+      z-index: 15;
+      height: 31px;
+      color: transparent;
+      border-radius: 30px;
+      background: transparent;
+    }
+
+    .botao-capa-materiais {
+      left: 10.5%;
+      top: 39.5%;
+      width: 21%;
+    }
+
+    .botao-capa-projeto {
+      left: 38.5%;
+      top: 39.5%;
+      width: 21%;
+    }
+
+    .botao-capa-trabalho {
+      left: 67%;
+      top: 39.5%;
+      width: 21%;
+    }
+
+    /*
+      Menu contextual.
+      Utiliza diretamente a imagem 2.png enviada,
+      preservando o design original.
+    */
+
     .menu-contextual {
       position: fixed;
       inset: 0;
-      z-index: 90;
-      display: grid;
-      grid-template-columns: 46.2% 53.8%;
+      z-index: 100;
       visibility: hidden;
       opacity: 0;
       pointer-events: none;
       transform: translateX(100%);
       transition:
         transform 0.7s cubic-bezier(0.77, 0, 0.18, 1),
-        opacity 0.35s ease,
+        opacity 0.3s ease,
         visibility 0.7s;
+      background-color: #2f72d5;
+      background-image: url("2.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
 
     .menu-contextual.aberto {
@@ -144,85 +210,65 @@
       transform: translateX(0);
     }
 
-    .menu-esquerdo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 35px;
-      background: var(--lavanda);
-    }
-
-    .menu-esquerdo h1 {
-      color: #050505;
-      font-family: "Dancing Script", cursive;
-      font-size: clamp(2.5rem, 5.3vw, 5.4rem);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    .menu-direito {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(50px, 9vh, 95px);
-      padding: 40px;
-      background: var(--azul);
-    }
+    /*
+      Botões transparentes posicionados exatamente
+      sobre os três botões da imagem 2.png.
+    */
 
     .opcao-menu {
-      width: min(85%, 285px);
-      min-height: 50px;
-      padding: 13px 22px;
-      color: var(--branco);
-      font-size: clamp(0.7rem, 1.15vw, 1rem);
-      font-weight: 700;
-      line-height: 1.15;
-      text-align: center;
-      border-radius: 35px;
-      background: linear-gradient(90deg, #9146f4, #9c4df4);
-      box-shadow: 0 7px 18px rgba(70, 15, 160, 0.35);
-      transition:
-        transform 0.25s ease,
-        background 0.25s ease,
-        box-shadow 0.25s ease;
+      position: absolute;
+      right: 13%;
+      width: 22%;
+      height: 8%;
+      color: transparent;
+      background: transparent;
+      border-radius: 40px;
     }
 
-    .opcao-menu:hover {
-      transform: scale(1.06);
-      background: linear-gradient(90deg, #a65cff, #bd68ff);
-      box-shadow: 0 10px 24px rgba(70, 15, 160, 0.55);
+    .opcao-projeto {
+      top: 19%;
     }
 
-    /* Efeito de virar uma folha branca */
-    .folha-branca {
+    .opcao-materiais {
+      top: 38.5%;
+    }
+
+    .opcao-trabalho {
+      top: 58%;
+    }
+
+    /*
+      Folha branca que vira como uma página de livro.
+    */
+
+    .folha-livro {
       position: fixed;
       inset: 0;
-      z-index: 200;
+      z-index: 300;
       pointer-events: none;
-      opacity: 0;
       visibility: hidden;
-      transform-origin: left center;
-      transform: perspective(1800px) rotateY(90deg);
+      opacity: 0;
       background:
         linear-gradient(
           90deg,
           #ffffff 0%,
-          #ffffff 45%,
-          #eeeeee 49%,
-          #cfcfcf 50%,
+          #ffffff 43%,
+          #f4f4f4 47%,
+          #bdbdbd 50%,
           #ffffff 53%,
           #ffffff 100%
         );
-      box-shadow: 15px 0 35px rgba(0, 0, 0, 0.3);
+      box-shadow: 12px 0 35px rgba(0, 0, 0, 0.4);
+      transform-origin: left center;
+      transform: perspective(1800px) rotateY(90deg);
     }
 
-    .folha-branca.virar {
+    .folha-livro.animar {
       visibility: visible;
-      animation: virarFolha 1.15s cubic-bezier(0.77, 0, 0.18, 1) forwards;
+      animation: virarLivro 1.1s cubic-bezier(0.77, 0, 0.18, 1) forwards;
     }
 
-    @keyframes virarFolha {
+    @keyframes virarLivro {
       0% {
         opacity: 1;
         transform: perspective(1800px) rotateY(90deg);
@@ -233,7 +279,7 @@
         transform: perspective(1800px) rotateY(0deg);
       }
 
-      70% {
+      68% {
         opacity: 1;
         transform: perspective(1800px) rotateY(0deg);
       }
@@ -244,222 +290,53 @@
       }
     }
 
-    /* Página inicial */
-    .pagina-capa {
-      color: var(--branco);
-      background:
-        radial-gradient(circle at 83% 12%, rgba(234, 135, 207, 0.9), transparent 33%),
-        linear-gradient(115deg, #0752ad, #083995 50%, #782b72);
+    /*
+      Elementos clicáveis invisíveis sobre as páginas
+      internas, mantendo as imagens originais.
+    */
+
+    .botao-voltar-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      width: 48px;
+      height: 48px;
+      background: transparent;
     }
 
-    .capa-conteudo {
-      min-height: 100%;
-      padding: 70px 7vw 35px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
+    /*
+      Ajuste para ecrãs verticais, semelhantes à imagem original.
+    */
 
-    .capa-conteudo h1 {
-      color: #5aa9ff;
-      font-size: clamp(3rem, 10vw, 8rem);
-      line-height: 0.95;
-      font-weight: 900;
-      text-shadow:
-        4px 5px 0 #193f9d,
-        7px 8px 18px rgba(0, 0, 0, 0.35);
-    }
-
-    .logo-pap {
-      margin: 30px 0 55px;
-      color: #241363;
-      font-size: clamp(4rem, 14vw, 9rem);
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: -12px;
-      -webkit-text-stroke: 3px #ad4cff;
-      text-shadow:
-        5px 5px 0 #5e18aa,
-        9px 9px 0 #be58f0;
-    }
-
-    .botoes-capa {
-      width: min(100%, 900px);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .botao-capa {
-      min-height: 58px;
-      padding: 12px 18px;
-      color: var(--branco);
-      font-size: 0.72rem;
-      font-weight: 800;
-      border-radius: 35px;
-      background: linear-gradient(90deg, #8e3cf2, #bd4fec);
-      box-shadow: 0 7px 18px rgba(35, 8, 105, 0.35);
-      transition: 0.25s ease;
-    }
-
-    .botao-capa:hover {
-      transform: translateY(-5px) scale(1.02);
-      filter: brightness(1.18);
-    }
-
-    .assinatura {
-      position: absolute;
-      right: 28px;
-      bottom: 18px;
-      color: #ffe9ff;
-      font-family: cursive;
-      font-size: 0.9rem;
-    }
-
-    /* Conteúdo das páginas internas */
-    .conteudo-pagina {
-      min-height: 100%;
-      padding: 80px 7vw 55px;
-      color: var(--branco);
-    }
-
-    .pagina-projeto {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(22, 166, 220, 0.65), transparent 35%),
-        linear-gradient(150deg, #08449d, #0756b0 55%, #0369bc);
-    }
-
-    .pagina-materiais {
-      background:
-        radial-gradient(circle at 75% 10%, rgba(18, 190, 226, 0.6), transparent 38%),
-        linear-gradient(135deg, #0872ca, #075cb7 50%, #119cca);
-    }
-
-    .pagina-trabalho {
-      background:
-        radial-gradient(circle at 90% 80%, rgba(249, 143, 209, 0.8), transparent 38%),
-        linear-gradient(135deg, #382978, #0876bb 55%, #e89bc9);
-    }
-
-    .titulo {
-      margin-bottom: 28px;
-      text-align: center;
-      font-size: clamp(2rem, 6vw, 4rem);
-      line-height: 1.05;
-      text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.25);
-    }
-
-    .texto {
-      width: min(100%, 1000px);
-      margin: auto;
-      color: #f9fcff;
-      font-size: clamp(1rem, 1.65vw, 1.25rem);
-      font-weight: 600;
-      line-height: 1.5;
-      text-align: justify;
-    }
-
-    .texto p {
-      margin-bottom: 22px;
-    }
-
-    .materiais {
-      width: min(100%, 1050px);
-      margin: auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .material {
-      min-height: 190px;
-      padding: 20px 15px;
-      text-align: center;
-      border-radius: 18px;
-      background: rgba(0, 20, 80, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      transition: 0.25s ease;
-    }
-
-    .material:hover {
-      transform: translateY(-5px);
-      background: rgba(0, 20, 80, 0.42);
-    }
-
-    .material .icone {
-      height: 70px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #dceaff;
-      font-size: 3.5rem;
-    }
-
-    .material h3 {
-      margin-bottom: 10px;
-      font-size: 1rem;
-    }
-
-    .material p {
-      font-size: 0.85rem;
-      line-height: 1.3;
-    }
-
-    /* Responsividade */
-    @media (max-width: 760px) {
-      .menu-contextual {
-        grid-template-columns: 1fr;
-        grid-template-rows: 42% 58%;
+    @media (max-width: 700px) {
+      .pagina-inicio,
+      .pagina-projeto,
+      .pagina-materiais,
+      .pagina-trabalho {
+        background-size: auto 400%;
+        background-position-x: center;
       }
 
-      .menu-esquerdo {
-        padding: 20px;
+      .botao-capa-materiais {
+        left: 9%;
+        width: 36%;
       }
 
-      .menu-esquerdo h1 {
-        font-size: clamp(2.5rem, 11vw, 4rem);
+      .botao-capa-projeto {
+        left: 52%;
+        width: 36%;
       }
 
-      .menu-direito {
-        gap: 25px;
-        padding: 25px 15px;
+      .botao-capa-trabalho {
+        left: 28%;
+        top: 47%;
+        width: 44%;
       }
 
       .opcao-menu {
-        width: min(80%, 300px);
-      }
-
-      .botoes-capa {
-        grid-template-columns: 1fr;
-        width: min(90%, 330px);
-        gap: 12px;
-      }
-
-      .logo-pap {
-        margin: 30px 0 40px;
-      }
-
-      .materiais {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-      }
-
-      .texto {
-        text-align: left;
-      }
-    }
-
-    @media (max-width: 430px) {
-      .materiais {
-        grid-template-columns: 1fr;
-      }
-
-      .assinatura {
-        right: 15px;
-        font-size: 0.75rem;
+        right: 10%;
+        width: 42%;
       }
     }
 
@@ -476,11 +353,11 @@
 
 <body>
 
-  <!-- Efeito branco da página do livro -->
-  <div class="folha-branca"></div>
+  <!-- Animação da folha branca -->
+  <div class="folha-livro"></div>
 
-  <!-- PÁGINA PRINCIPAL / PRIMEIRO ECRÃ -->
-  <section id="inicio" class="pagina pagina-capa ativa">
+  <!-- PÁGINA PRINCIPAL: usa a primeira parte de 1.webp -->
+  <section id="inicio" class="pagina pagina-inicio ativa">
 
     <button class="botao-menu" aria-label="Abrir menu">
       <span></span>
@@ -488,34 +365,26 @@
       <span></span>
     </button>
 
-    <div class="capa-conteudo">
-      <h1>O meu projeto</h1>
+    <button
+      class="botao-capa botao-capa-materiais"
+      data-pagina="materiais"
+      aria-label="Os materiais usados no projeto">
+    </button>
 
-      <div class="logo-pap">PAP</div>
+    <button
+      class="botao-capa botao-capa-projeto"
+      data-pagina="projeto"
+      aria-label="Sobre o projeto">
+    </button>
 
-      <div class="botoes-capa">
-        <button class="botao-capa" data-pagina="materiais">
-          OS MATERIAIS USADOS<br />
-          NO PROJETO
-        </button>
-
-        <button class="botao-capa" data-pagina="projeto">
-          SOBRE O PROJETO
-        </button>
-
-        <button class="botao-capa" data-pagina="trabalho">
-          APLICABILIDADE NO CONTEXTO<br />
-          DE TRABALHO
-        </button>
-      </div>
-    </div>
-
-    <div class="assinatura">
-      Criado pela aluna: Galéana Fernandes
-    </div>
+    <button
+      class="botao-capa botao-capa-trabalho"
+      data-pagina="trabalho"
+      aria-label="Aplicabilidade no contexto de trabalho">
+    </button>
   </section>
 
-  <!-- PÁGINA SOBRE O PROJETO -->
+  <!-- PÁGINA SOBRE O PROJETO: usa a segunda parte de 1.webp -->
   <section id="projeto" class="pagina pagina-projeto">
 
     <button class="botao-menu" aria-label="Abrir menu">
@@ -524,45 +393,14 @@
       <span></span>
     </button>
 
-    <div class="conteudo-pagina">
-      <h2 class="titulo">Sobre o Projeto</h2>
-
-      <div class="texto">
-        <p>
-          No meu projeto de Prova de Aptidão Profissional (PAP), optei por
-          desenvolver um carregador por indução, uma tecnologia cada vez mais
-          presente no nosso dia a dia.
-        </p>
-
-        <p>
-          A escolha desta tecnologia surgiu da necessidade de encontrar uma
-          solução prática e cómoda para carregar dispositivos móveis, reduzindo
-          a dependência dos cabos tradicionais e os inconvenientes associados
-          ao seu transporte e utilização.
-        </p>
-
-        <p>
-          Atualmente, os smartphones e outros dispositivos eletrónicos são
-          ferramentas indispensáveis. Neste contexto, o carregamento por
-          indução apresenta-se como uma alternativa simples, segura e eficiente.
-        </p>
-
-        <p>
-          Este projeto pretende demonstrar o funcionamento desta tecnologia e a
-          sua utilidade em espaços públicos, como transportes, aeroportos,
-          bibliotecas, centros comerciais e espaços de lazer.
-        </p>
-
-        <p>
-          Com a realização deste trabalho, pretendo aplicar os conhecimentos
-          adquiridos ao longo da minha formação, explorando uma tecnologia
-          inovadora e importante para o futuro.
-        </p>
-      </div>
-    </div>
+    <button
+      class="botao-voltar-menu"
+      data-abrir-menu
+      aria-label="Abrir menu">
+    </button>
   </section>
 
-  <!-- PÁGINA DOS MATERIAIS -->
+  <!-- PÁGINA DOS MATERIAIS: usa a terceira parte de 1.webp -->
   <section id="materiais" class="pagina pagina-materiais">
 
     <button class="botao-menu" aria-label="Abrir menu">
@@ -571,68 +409,14 @@
       <span></span>
     </button>
 
-    <div class="conteudo-pagina">
-      <h2 class="titulo">Os materiais necessários</h2>
-
-      <div class="materiais">
-        <article class="material">
-          <div class="icone">◉</div>
-          <h3>Módulo transmissor Qi</h3>
-          <p>Cria o campo magnético necessário para transmitir energia.</p>
-        </article>
-
-        <article class="material">
-          <div class="icone">▣</div>
-          <h3>Acrílico cast 5 mm</h3>
-          <p>Utilizado para fabricar a base e proteger os componentes.</p>
-        </article>
-
-        <article class="material">
-          <div class="icone">◈</div>
-          <h3>Interruptor metálico</h3>
-          <p>Permite ligar e desligar o circuito de forma prática.</p>
-        </article>
-
-        <article class="material">
-          <div class="icone">⌁</div>
-          <h3>Cabo USB-C</h3>
-          <p>Fornece energia ao circuito eletrónico do módulo.</p>
-        </article>
-
-        <article class="material">
-          <div class="icone">▰</div>
-          <h3>Adaptador de carga rápida</h3>
-          <p>Fornece a corrente necessária ao carregador.</p>
-        </article>
-
-        <article class="material">
-          <div class="icone">▦</div>
-          <h3>Pés de silicone</h3>
-          <p>Evitam que a caixa deslize sobre a superfície.</p>
-        </article>
-
-        <article class="material">
-          <div class="icone">●</div>
-          <h3>Fio de solda</h3>
-          <p>Utilizado para realizar as ligações elétricas.</p>
-        </article>
-
-        <article class="material">
-          <div class="icone">⚡</div>
-          <h3>Componentes eletrónicos</h3>
-          <p>Responsáveis pelo funcionamento do sistema.</p>
-        </article>
-
-        <article class="material">
-          <div class="icone">🔧</div>
-          <h3>Ferramentas</h3>
-          <p>Necessárias para a montagem e o acabamento.</p>
-        </article>
-      </div>
-    </div>
+    <button
+      class="botao-voltar-menu"
+      data-abrir-menu
+      aria-label="Abrir menu">
+    </button>
   </section>
 
-  <!-- PÁGINA DE APLICABILIDADE -->
+  <!-- PÁGINA DO CONTEXTO DE TRABALHO: usa a quarta parte de 1.webp -->
   <section id="trabalho" class="pagina pagina-trabalho">
 
     <button class="botao-menu" aria-label="Abrir menu">
@@ -641,86 +425,45 @@
       <span></span>
     </button>
 
-    <div class="conteudo-pagina">
-      <h2 class="titulo">
-        Aplicabilidade no contexto de Trabalho
-      </h2>
-
-      <div class="texto">
-        <p>
-          O desenvolvimento deste projeto permitiu-me aplicar conhecimentos e
-          competências diretamente relacionados com a área de Eletrónica,
-          Automação e Computadores.
-        </p>
-
-        <p>
-          A conceção e montagem de um carregador por indução envolveu o
-          planeamento do projeto, a seleção de materiais, a realização de
-          ligações elétricas, a montagem da estrutura e a verificação do correto
-          funcionamento.
-        </p>
-
-        <p>
-          No contexto de trabalho, é cada vez mais frequente a utilização de
-          tecnologias sem fios em equipamentos eletrónicos, sistemas de
-          automação e dispositivos inteligentes.
-        </p>
-
-        <p>
-          O carregamento por indução está presente em smartphones, relógios
-          inteligentes, auscultadores sem fios e outros equipamentos eletrónicos.
-        </p>
-
-        <p>
-          Este projeto permitiu-me desenvolver competências técnicas importantes,
-          como a interpretação de esquemas, a montagem de componentes, a
-          realização de soldaduras e a resolução de problemas.
-        </p>
-
-        <p>
-          Para além dos conhecimentos técnicos, este trabalho ajudou-me a
-          melhorar a organização, a autonomia, a responsabilidade e a capacidade
-          de desenvolver um projeto completo.
-        </p>
-      </div>
-    </div>
+    <button
+      class="botao-voltar-menu"
+      data-abrir-menu
+      aria-label="Abrir menu">
+    </button>
   </section>
 
-  <!-- MENU CONTEXTUAL EM ECRÃ INTEIRO -->
+  <!-- MENU CONTEXTUAL ORIGINAL DA IMAGEM 2.png -->
   <div class="menu-contextual" aria-hidden="true">
 
-    <div class="menu-esquerdo">
-      <h1>Seguimos no caminho...</h1>
-    </div>
+    <button
+      class="opcao-menu opcao-projeto"
+      data-pagina="projeto"
+      aria-label="Sobre o projeto">
+    </button>
 
-    <div class="menu-direito">
+    <button
+      class="opcao-menu opcao-materiais"
+      data-pagina="materiais"
+      aria-label="Os materiais usados no projeto">
+    </button>
 
-      <button class="opcao-menu" data-pagina="projeto">
-        SOBRE O PROJETO
-      </button>
-
-      <button class="opcao-menu" data-pagina="materiais">
-        OS MATERIAIS USADOS<br />
-        NO PROJETO
-      </button>
-
-      <button class="opcao-menu" data-pagina="trabalho">
-        APLICABILIDADE NO CONTEXTO<br />
-        DE TRABALHO
-      </button>
-
-    </div>
+    <button
+      class="opcao-menu opcao-trabalho"
+      data-pagina="trabalho"
+      aria-label="Aplicabilidade no contexto de trabalho">
+    </button>
   </div>
 
   <script>
     const paginas = document.querySelectorAll(".pagina");
     const botoesMenu = document.querySelectorAll(".botao-menu");
     const menuContextual = document.querySelector(".menu-contextual");
-    const folhaBranca = document.querySelector(".folha-branca");
-    const botoesNavegacao = document.querySelectorAll("[data-pagina]");
+    const folhaLivro = document.querySelector(".folha-livro");
+    const botoesPagina = document.querySelectorAll("[data-pagina]");
+    const botoesAbrirMenu = document.querySelectorAll("[data-abrir-menu]");
 
     let paginaAtual = document.querySelector(".pagina.ativa");
-    let navegacaoBloqueada = false;
+    let bloqueado = false;
 
     function abrirMenu() {
       menuContextual.classList.add("aberto");
@@ -740,42 +483,39 @@
       });
     }
 
-    function mudarPagina(idPagina) {
-      if (navegacaoBloqueada) return;
+    function animarFolha() {
+      folhaLivro.classList.remove("animar");
+      void folhaLivro.offsetWidth;
+      folhaLivro.classList.add("animar");
+    }
 
-      const novaPagina = document.getElementById(idPagina);
+    function mudarPagina(id) {
+      if (bloqueado) return;
+
+      const novaPagina = document.getElementById(id);
 
       if (!novaPagina || novaPagina === paginaAtual) {
         fecharMenu();
         return;
       }
 
-      navegacaoBloqueada = true;
+      bloqueado = true;
+      fecharMenu();
+      animarFolha();
 
       /*
-        1. Fecha o menu contextual.
-        2. A folha branca vira como uma página de livro.
-        3. Durante o movimento, troca para a página escolhida.
+        A troca acontece quando a folha branca
+        está no meio da rotação.
       */
-      fecharMenu();
-
-      folhaBranca.classList.remove("virar");
-
-      // Reinicia a animação corretamente
-      void folhaBranca.offsetWidth;
-
-      folhaBranca.classList.add("virar");
-
       setTimeout(() => {
         paginaAtual.classList.remove("ativa");
         paginaAtual.classList.add("sai");
 
         novaPagina.classList.remove("sai");
         novaPagina.classList.add("ativa");
-        novaPagina.scrollTop = 0;
 
         paginaAtual = novaPagina;
-      }, 500);
+      }, 520);
 
       setTimeout(() => {
         paginas.forEach((pagina) => {
@@ -784,16 +524,14 @@
           }
         });
 
-        folhaBranca.classList.remove("virar");
-        navegacaoBloqueada = false;
-      }, 1200);
+        folhaLivro.classList.remove("animar");
+        bloqueado = false;
+      }, 1150);
     }
 
     botoesMenu.forEach((botao) => {
       botao.addEventListener("click", () => {
-        const menuEstaAberto = menuContextual.classList.contains("aberto");
-
-        if (menuEstaAberto) {
+        if (menuContextual.classList.contains("aberto")) {
           fecharMenu();
         } else {
           abrirMenu();
@@ -801,7 +539,11 @@
       });
     });
 
-    botoesNavegacao.forEach((botao) => {
+    botoesAbrirMenu.forEach((botao) => {
+      botao.addEventListener("click", abrirMenu);
+    });
+
+    botoesPagina.forEach((botao) => {
       botao.addEventListener("click", () => {
         mudarPagina(botao.dataset.pagina);
       });
@@ -813,7 +555,6 @@
       }
     });
   </script>
-
 </body>
 </html>
 ```
