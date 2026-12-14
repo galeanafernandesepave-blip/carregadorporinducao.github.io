@@ -18,8 +18,8 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #2871d5;
-      font-family: Arial, Helvetica, sans-serif;
+      background: #0752a8;
+      font-family: Arial, sans-serif;
     }
 
     button {
@@ -29,10 +29,11 @@
     }
 
     /*
-      Os ficheiros devem estar na mesma pasta deste index.html:
+      IMPORTANTE:
+      Guarda estes dois ficheiros na mesma pasta que este index.html:
 
-      1.webp = imagem com as páginas do projeto
-      2.png  = menu "Seguimos no caminho..."
+      1.webp = a imagem original com as quatro páginas do site
+      2.png  = a imagem original do menu "Seguimos no caminho..."
     */
 
     .pagina {
@@ -45,9 +46,9 @@
       opacity: 0;
       transform: translateX(100%);
       transition:
-        transform 0.7s cubic-bezier(0.77, 0, 0.18, 1),
-        opacity 0.25s ease,
-        visibility 0.7s;
+        transform 0.65s cubic-bezier(0.76, 0, 0.24, 1),
+        opacity 0.2s ease,
+        visibility 0.65s;
       z-index: 1;
     }
 
@@ -58,7 +59,7 @@
       z-index: 5;
     }
 
-    .pagina.anterior {
+    .pagina.sai {
       visibility: visible;
       opacity: 1;
       transform: translateX(-100%);
@@ -66,66 +67,63 @@
     }
 
     /*
-      A imagem original 1.webp é mantida como fundo.
-      Cada secção mostra uma das quatro partes da imagem.
+      A imagem original continua a ser utilizada sem alterar
+      textos, cores, imagens ou posições do teu design.
     */
 
-    .inicio {
+    .pagina-principal,
+    .pagina-projeto,
+    .pagina-materiais,
+    .pagina-trabalho {
       background-image: url("1.webp");
       background-repeat: no-repeat;
       background-size: 100% 400%;
-      background-position: center 0%;
+      background-color: #0752a8;
     }
 
-    .projeto {
-      background-image: url("1.webp");
-      background-repeat: no-repeat;
-      background-size: 100% 400%;
+    .pagina-principal {
+      background-position: center top;
+    }
+
+    .pagina-projeto {
       background-position: center 33.3333%;
     }
 
-    .materiais {
-      background-image: url("1.webp");
-      background-repeat: no-repeat;
-      background-size: 100% 400%;
+    .pagina-materiais {
       background-position: center 66.6666%;
     }
 
-    .trabalho {
-      background-image: url("1.webp");
-      background-repeat: no-repeat;
-      background-size: 100% 400%;
-      background-position: center 100%;
+    .pagina-trabalho {
+      background-position: center bottom;
     }
 
     /*
-      Botão dos três traços, colocado sobre as imagens
-      sem alterar o design original.
+      Botão original dos três traços
     */
 
     .menu-botao {
       position: fixed;
-      top: 10px;
+      top: 9px;
       left: 8px;
-      z-index: 80;
+      z-index: 50;
       width: 30px;
-      height: 25px;
+      height: 26px;
+      padding: 2px 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 2px 0;
     }
 
     .menu-botao span {
       width: 28px;
       height: 2px;
       display: block;
-      background: #111111;
+      background: #101010;
       transition: 0.3s ease;
     }
 
-    .inicio .menu-botao span,
-    .trabalho .menu-botao span {
+    .pagina-principal .menu-botao span,
+    .pagina-trabalho .menu-botao span {
       background: #ffffff;
     }
 
@@ -142,38 +140,81 @@
     }
 
     /*
-      Áreas invisíveis sobre os três botões existentes
-      na primeira imagem.
+      Botões invisíveis por cima dos botões que já existem
+      na tua imagem original.
     */
 
-    .botao-inicio {
+    .botao-principal {
       position: absolute;
       z-index: 20;
-      height: 7%;
+      height: 8%;
       border-radius: 40px;
     }
 
-    .botao-inicio-materiais {
+    .botao-principal-materiais {
       top: 39%;
       left: 10%;
       width: 22%;
     }
 
-    .botao-inicio-projeto {
+    .botao-principal-projeto {
       top: 39%;
       left: 39%;
       width: 21%;
     }
 
-    .botao-inicio-trabalho {
+    .botao-principal-trabalho {
       top: 39%;
       left: 67%;
       width: 22%;
     }
 
     /*
-      Menu contextual exatamente com a imagem 2.png.
-      Não é redesenhado por CSS: a imagem original é utilizada.
+      Pequena casa desenhada para voltar ao menu principal.
+      Aparece apenas nas três páginas internas.
+    */
+
+    .botao-casa {
+      position: fixed;
+      right: 22px;
+      bottom: 20px;
+      z-index: 70;
+      width: 43px;
+      height: 43px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .pagina.ativa .botao-casa {
+      display: flex;
+    }
+
+    .pagina-principal .botao-casa {
+      display: none;
+    }
+
+    .botao-casa:hover {
+      transform: scale(1.1);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .botao-casa svg {
+      width: 25px;
+      height: 25px;
+      fill: none;
+      stroke: white;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /*
+      Menu contextual: utiliza diretamente a tua imagem 2.png.
     */
 
     .menu-contextual {
@@ -185,15 +226,15 @@
       pointer-events: none;
       transform: translateX(100%);
       transition:
-        transform 0.65s cubic-bezier(0.77, 0, 0.18, 1),
+        transform 0.65s cubic-bezier(0.76, 0, 0.24, 1),
         opacity 0.25s ease,
         visibility 0.65s;
 
-      background-color: #2f72d5;
       background-image: url("2.png");
-      background-repeat: no-repeat;
       background-position: center;
+      background-repeat: no-repeat;
       background-size: cover;
+      background-color: #2f72d5;
     }
 
     .menu-contextual.aberto {
@@ -204,8 +245,8 @@
     }
 
     /*
-      Áreas invisíveis por cima dos três botões
-      que já existem na imagem 2.png.
+      Áreas invisíveis exatamente por cima
+      dos três botões da imagem 2.png.
     */
 
     .botao-contextual {
@@ -216,103 +257,98 @@
       border-radius: 40px;
     }
 
-    .contextual-projeto {
+    .botao-contextual-projeto {
       top: 19%;
     }
 
-    .contextual-materiais {
+    .botao-contextual-materiais {
       top: 38.5%;
     }
 
-    .contextual-trabalho {
+    .botao-contextual-trabalho {
       top: 58%;
     }
 
     /*
-      EFEITO DE UMA ÚNICA PÁGINA BRANCA A VIRAR
+      EFEITO DE UMA PÁGINA BRANCA A VIRAR
 
-      Não é um livro e não são duas páginas.
-      É somente uma folha branca que gira uma vez,
-      como uma página virada da direita para a esquerda.
+      É uma única folha branca.
+      Não é um livro, não são duas páginas.
+      A folha entra pela direita, gira e sai pela esquerda.
     */
 
     .pagina-branca {
       position: fixed;
       top: 0;
       right: 0;
-      width: 100%;
+      width: 52%;
       height: 100%;
       z-index: 300;
       pointer-events: none;
       visibility: hidden;
       opacity: 0;
 
-      background: linear-gradient(
-        90deg,
-        #ffffff 0%,
-        #ffffff 45%,
-        #f3f3f3 48%,
-        #c7c7c7 50%,
-        #ffffff 53%,
-        #ffffff 100%
-      );
+      background:
+        linear-gradient(
+          90deg,
+          #d6d6d6 0%,
+          #f7f7f7 4%,
+          #ffffff 12%,
+          #ffffff 100%
+        );
 
-      transform-origin: right center;
-      transform: perspective(1600px) rotateY(90deg);
-      box-shadow: -14px 0 30px rgba(0, 0, 0, 0.28);
+      transform-origin: left center;
+      transform: translateX(100%) rotateY(0deg);
+      box-shadow: -18px 0 35px rgba(0, 0, 0, 0.27);
     }
 
     .pagina-branca.virar {
       visibility: visible;
-      animation: paginaBranca 1.05s ease-in-out forwards;
+      animation: virarPaginaBranca 1s cubic-bezier(0.76, 0, 0.24, 1) forwards;
     }
 
-    @keyframes paginaBranca {
+    @keyframes virarPaginaBranca {
       0% {
         opacity: 1;
-        transform: perspective(1600px) rotateY(90deg);
+        transform: translateX(100%) rotateY(0deg);
       }
 
-      42% {
+      25% {
         opacity: 1;
-        transform: perspective(1600px) rotateY(0deg);
+        transform: translateX(0) rotateY(0deg);
       }
 
-      63% {
+      65% {
         opacity: 1;
-        transform: perspective(1600px) rotateY(0deg);
+        transform: translateX(0) rotateY(-155deg);
       }
 
       100% {
         opacity: 0;
-        transform: perspective(1600px) rotateY(-90deg);
+        transform: translateX(-100%) rotateY(-180deg);
       }
     }
 
-    /*
-      Em ecrãs verticais, a imagem continua a ser a original.
-    */
-
     @media (max-width: 700px) {
-      .inicio,
-      .projeto,
-      .materiais,
-      .trabalho {
+      .pagina-principal,
+      .pagina-projeto,
+      .pagina-materiais,
+      .pagina-trabalho {
         background-size: auto 400%;
         background-position-x: center;
       }
 
-      .botao-inicio-materiais {
+      .botao-principal-materiais {
         left: 8%;
         width: 38%;
       }
 
-      .botao-inicio-projeto {
+      .botao-principal-projeto {
         left: 53%;
         width: 38%;
       }
 
-      .botao-inicio-trabalho {
+      .botao-principal-trabalho {
         top: 47%;
         left: 28%;
         width: 44%;
@@ -322,17 +358,29 @@
         right: 10%;
         width: 42%;
       }
+
+      .pagina-branca {
+        width: 75%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- Uma única folha branca que vira -->
+  <!-- Uma única página branca a virar -->
   <div class="pagina-branca"></div>
 
-  <!-- PRIMEIRA PÁGINA: imagem principal original -->
-  <section id="inicio" class="pagina inicio ativa">
+  <!-- MENU PRINCIPAL: usa a primeira parte da tua imagem 1.webp -->
+  <section id="inicio" class="pagina pagina-principal ativa">
 
     <button class="menu-botao" aria-label="Abrir menu">
       <span></span>
@@ -341,71 +389,113 @@
     </button>
 
     <button
-      class="botao-inicio botao-inicio-materiais"
+      class="botao-principal botao-principal-materiais"
       data-pagina="materiais"
       aria-label="Os materiais usados no projeto">
     </button>
 
     <button
-      class="botao-inicio botao-inicio-projeto"
+      class="botao-principal botao-principal-projeto"
       data-pagina="projeto"
       aria-label="Sobre o projeto">
     </button>
 
     <button
-      class="botao-inicio botao-inicio-trabalho"
+      class="botao-principal botao-principal-trabalho"
       data-pagina="trabalho"
       aria-label="Aplicabilidade no contexto de trabalho">
     </button>
+
+    <!-- Não aparece no menu principal -->
+    <button class="botao-casa" aria-label="Voltar ao menu principal">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 10.5 12 3l9 7.5"></path>
+        <path d="M5.5 9.5V21h13V9.5"></path>
+        <path d="M9.5 21v-6h5v6"></path>
+      </svg>
+    </button>
   </section>
 
-  <!-- SEGUNDA PÁGINA DA IMAGEM 1.webp -->
-  <section id="projeto" class="pagina projeto">
+  <!-- SOBRE O PROJETO: segunda parte da imagem 1.webp -->
+  <section id="projeto" class="pagina pagina-projeto">
 
     <button class="menu-botao" aria-label="Abrir menu">
       <span></span>
       <span></span>
       <span></span>
     </button>
+
+    <button
+      class="botao-casa"
+      data-pagina="inicio"
+      aria-label="Voltar ao menu principal">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 10.5 12 3l9 7.5"></path>
+        <path d="M5.5 9.5V21h13V9.5"></path>
+        <path d="M9.5 21v-6h5v6"></path>
+      </svg>
+    </button>
   </section>
 
-  <!-- TERCEIRA PÁGINA DA IMAGEM 1.webp -->
-  <section id="materiais" class="pagina materiais">
+  <!-- MATERIAIS: terceira parte da imagem 1.webp -->
+  <section id="materiais" class="pagina pagina-materiais">
 
     <button class="menu-botao" aria-label="Abrir menu">
       <span></span>
       <span></span>
       <span></span>
     </button>
+
+    <button
+      class="botao-casa"
+      data-pagina="inicio"
+      aria-label="Voltar ao menu principal">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 10.5 12 3l9 7.5"></path>
+        <path d="M5.5 9.5V21h13V9.5"></path>
+        <path d="M9.5 21v-6h5v6"></path>
+      </svg>
+    </button>
   </section>
 
-  <!-- QUARTA PÁGINA DA IMAGEM 1.webp -->
-  <section id="trabalho" class="pagina trabalho">
+  <!-- CONTEXTO DE TRABALHO: quarta parte da imagem 1.webp -->
+  <section id="trabalho" class="pagina pagina-trabalho">
 
     <button class="menu-botao" aria-label="Abrir menu">
       <span></span>
       <span></span>
       <span></span>
     </button>
+
+    <button
+      class="botao-casa"
+      data-pagina="inicio"
+      aria-label="Voltar ao menu principal">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 10.5 12 3l9 7.5"></path>
+        <path d="M5.5 9.5V21h13V9.5"></path>
+        <path d="M9.5 21v-6h5v6"></path>
+      </svg>
+    </button>
   </section>
 
-  <!-- MENU DA IMAGEM 2.png -->
+  <!-- MENU CONTEXTUAL: usa a tua imagem 2.png -->
   <div class="menu-contextual" aria-hidden="true">
 
     <button
-      class="botao-contextual contextual-projeto"
+      class="botao-contextual botao-contextual-projeto"
       data-pagina="projeto"
       aria-label="Sobre o projeto">
     </button>
 
     <button
-      class="botao-contextual contextual-materiais"
+      class="botao-contextual botao-contextual-materiais"
       data-pagina="materiais"
       aria-label="Os materiais usados no projeto">
     </button>
 
     <button
-      class="botao-contextual contextual-trabalho"
+      class="botao-contextual botao-contextual-trabalho"
       data-pagina="trabalho"
       aria-label="Aplicabilidade no contexto de trabalho">
     </button>
@@ -414,9 +504,9 @@
   <script>
     const paginas = document.querySelectorAll(".pagina");
     const botoesMenu = document.querySelectorAll(".menu-botao");
+    const botoesNavegacao = document.querySelectorAll("[data-pagina]");
     const menuContextual = document.querySelector(".menu-contextual");
     const paginaBranca = document.querySelector(".pagina-branca");
-    const botoesNavegacao = document.querySelectorAll("[data-pagina]");
 
     let paginaAtual = document.querySelector(".pagina.ativa");
     let transicaoEmCurso = false;
@@ -439,12 +529,12 @@
       });
     }
 
-    function virarPaginaBranca() {
+    function iniciarEfeitoPagina() {
       paginaBranca.classList.remove("virar");
 
       /*
-        Reinicia a animação para funcionar
-        sempre que se muda de página.
+        Reinicia a animação para que o efeito
+        funcione em todos os cliques.
       */
       void paginaBranca.offsetWidth;
 
@@ -462,35 +552,33 @@
       }
 
       transicaoEmCurso = true;
-
       fecharMenu();
+      iniciarEfeitoPagina();
 
       /*
-        A folha branca começa a virar.
-        Quando chega ao centro, a página muda.
+        A página muda enquanto a folha branca
+        está no meio da rotação.
       */
-      virarPaginaBranca();
-
       setTimeout(() => {
         paginaAtual.classList.remove("ativa");
-        paginaAtual.classList.add("anterior");
+        paginaAtual.classList.add("sai");
 
-        novaPagina.classList.remove("anterior");
+        novaPagina.classList.remove("sai");
         novaPagina.classList.add("ativa");
 
         paginaAtual = novaPagina;
-      }, 480);
+      }, 470);
 
       setTimeout(() => {
         paginas.forEach((pagina) => {
           if (pagina !== paginaAtual) {
-            pagina.classList.remove("anterior");
+            pagina.classList.remove("sai");
           }
         });
 
         paginaBranca.classList.remove("virar");
         transicaoEmCurso = false;
-      }, 1080);
+      }, 1050);
     }
 
     botoesMenu.forEach((botao) => {
@@ -515,7 +603,6 @@
       }
     });
   </script>
-
 </body>
 </html>
 ```
