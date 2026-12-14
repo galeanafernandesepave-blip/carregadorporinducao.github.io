@@ -1,1564 +1,819 @@
+```html
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>O meu projeto PAP</title>
-
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Great+Vibes&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html, body {
-            width: 100%;
-            min-height: 100%;
-            font-family: 'DM Sans', Arial, sans-serif;
-            overflow-x: hidden;
-            background: #061b55;
-            color: white;
-        }
-
-        button {
-            font-family: inherit;
-            cursor: pointer;
-            border: none;
-        }
-
-        /* =====================================
-           PÁGINA PRINCIPAL
-        ===================================== */
-
-        .screen {
-            display: none;
-            width: 100%;
-            min-height: 100vh;
-            position: relative;
-        }
-
-        .screen.active {
-            display: block;
-            animation: pageAppear 0.6s ease both;
-        }
-
-        @keyframes pageAppear {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        #home {
-            min-height: 100vh;
-            background: linear-gradient(
-                105deg,
-                #2b70d5 0%,
-                #123d91 30%,
-                #020b3e 58%,
-                #eda4d1 100%
-            );
-
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            padding: 35px 7% 25px;
-            overflow: hidden;
-        }
-
-        #home.active {
-            display: flex;
-        }
-
-        .home-title {
-            width: 100%;
-            text-align: center;
-            margin-top: 5px;
-        }
-
-        .home-title h1 {
-            font-size: clamp(3.5rem, 9vw, 7rem);
-            font-weight: 900;
-            line-height: 0.95;
-            letter-spacing: -5px;
-            color: #438ce8;
-            text-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .home-title .pap-title {
-            display: inline-block;
-            margin-top: 12px;
-            padding: 0 15px 12px;
-            font-size: clamp(5rem, 11vw, 9rem);
-            font-weight: 900;
-            line-height: 1;
-            letter-spacing: -7px;
-            color: transparent;
-            -webkit-text-stroke: 3px #963eff;
-            text-shadow:
-                3px 4px 0 #7124d9,
-                6px 8px 0 rgba(30, 0, 105, 0.6);
-            position: relative;
-        }
-
-        .home-buttons {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 25px;
-            width: 100%;
-            margin-top: 50px;
-            margin-bottom: 30px;
-        }
-
-        .main-button,
-        .menu-option {
-            background: #9149fa;
-            color: white;
-            border-radius: 40px;
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 0.4px;
-            text-transform: uppercase;
-            padding: 15px 25px;
-            min-width: 190px;
-            max-width: 240px;
-            min-height: 48px;
-            transition:
-                background 0.25s ease,
-                transform 0.25s ease,
-                box-shadow 0.25s ease;
-        }
-
-        .main-button:hover,
-        .menu-option:hover {
-            background: #a968ff;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        .author {
-            align-self: flex-end;
-            font-family: 'Great Vibes', cursive;
-            font-size: 20px;
-            color: white;
-            margin-top: 10px;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-        }
-
-        /* =====================================
-           CABEÇALHO DAS PÁGINAS
-        ===================================== */
-
-        .page-header {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            right: 25px;
-            z-index: 5;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .menu-toggle {
-            width: 38px;
-            height: 35px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 7px;
-            background: transparent;
-            padding: 2px;
-        }
-
-        .menu-toggle span {
-            display: block;
-            height: 2px;
-            width: 32px;
-            background: white;
-            transition: 0.3s ease;
-        }
-
-        .menu-toggle:hover span:first-child {
-            transform: translateX(5px);
-        }
-
-        .menu-toggle:hover span:last-child {
-            transform: translateX(-5px);
-        }
-
-        .home-link {
-            color: white;
-            background: rgba(255, 255, 255, 0.13);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 30px;
-            padding: 9px 17px;
-            font-size: 12px;
-            font-weight: 700;
-            transition: 0.25s;
-        }
-
-        .home-link:hover {
-            background: white;
-            color: #124ca6;
-        }
-
-        /* =====================================
-           PÁGINA: SOBRE O PROJETO
-        ===================================== */
-
-        #about {
-            min-height: 100vh;
-            padding: 90px 9% 60px;
-            background: linear-gradient(
-                110deg,
-                #064db6,
-                #0c3d89 65%,
-                #071a37
-            );
-            overflow: hidden;
-        }
-
-        .page-title {
-            text-align: center;
-            font-size: clamp(2rem, 4vw, 3.2rem);
-            font-weight: 800;
-            margin-bottom: 30px;
-            line-height: 1.1;
-        }
-
-        .about-content {
-            max-width: 1150px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) 230px;
-            gap: 30px;
-            align-items: center;
-        }
-
-        .about-text p {
-            font-size: clamp(14px, 1.35vw, 18px);
-            font-weight: 600;
-            line-height: 1.25;
-            letter-spacing: 0.3px;
-            margin-bottom: 18px;
-            text-align: justify;
-        }
-
-        .about-illustrations {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 35px;
-        }
-
-        .charger-illustration {
-            position: relative;
-            width: 175px;
-            height: 105px;
-            border-radius: 50%;
-            background: linear-gradient(145deg, #555, #20242e);
-            box-shadow:
-                inset 0 -7px 8px rgba(0, 0, 0, 0.45),
-                0 15px 20px rgba(0, 0, 0, 0.3);
-            transform: rotate(-4deg);
-        }
-
-        .charger-illustration::before {
-            content: "+";
-            position: absolute;
-            color: #171c24;
-            font-size: 65px;
-            font-weight: 500;
-            left: 50%;
-            top: 43%;
-            transform: translate(-50%, -50%);
-        }
-
-        .charger-illustration::after {
-            content: "";
-            position: absolute;
-            width: 35px;
-            height: 5px;
-            bottom: 3px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #171c24;
-            border-radius: 10px;
-        }
-
-        .phone-illustration {
-            width: 75px;
-            height: 135px;
-            border: 5px solid #252b3b;
-            border-radius: 15px;
-            transform: rotate(12deg);
-            background: linear-gradient(135deg, #ffae83, #e75a89, #455ac3);
-            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 5px;
-            padding: 20px 8px;
-        }
-
-        .phone-illustration span {
-            background: rgba(255, 255, 255, 0.75);
-            border-radius: 4px;
-            height: 13px;
-        }
-
-        /* =====================================
-           PÁGINA: MATERIAIS
-        ===================================== */
-
-        #materials {
-            min-height: 100vh;
-            padding: 80px 5% 55px;
-            background: linear-gradient(
-                110deg,
-                #2874dc 0%,
-                #0752b2 50%,
-                #00a0bd 100%
-            );
-        }
-
-        #materials .page-title {
-            margin-bottom: 30px;
-        }
-
-        .materials-grid {
-            width: 100%;
-            max-width: 1100px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 35px 30px;
-            align-items: start;
-        }
-
-        .material-card {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: #050a19;
-        }
-
-        .material-art {
-            width: 125px;
-            height: 105px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 9px;
-            position: relative;
-        }
-
-        .material-card h3 {
-            font-size: 13px;
-            line-height: 1.2;
-            font-weight: 900;
-            text-transform: uppercase;
-            margin-bottom: 5px;
-        }
-
-        .material-card p {
-            font-family: Georgia, serif;
-            font-size: 12px;
-            line-height: 1.3;
-            font-weight: bold;
-            font-style: italic;
-            max-width: 330px;
-        }
-
-        /* Ilustrações dos materiais */
-
-        .coil {
-            width: 65px;
-            height: 65px;
-            border: 10px solid #333;
-            border-radius: 50%;
-            background: #b7c8df;
-            box-shadow: inset 0 0 0 5px #f4a36e, 0 4px 8px #18375f;
-        }
-
-        .coil::after {
-            content: "";
-            width: 32px;
-            height: 18px;
-            position: absolute;
-            background: #27996b;
-            border: 2px solid #174c51;
-            transform: rotate(45deg);
-            left: 75px;
-            top: 65px;
-        }
-
-        .acrylic {
-            width: 95px;
-            height: 55px;
-            border: 3px solid #d5e0e9;
-            transform: perspective(100px) rotateX(55deg) rotateZ(-20deg);
-            background: rgba(220, 235, 255, 0.15);
-            box-shadow: 0 0 0 5px rgba(15, 25, 45, 0.7);
-        }
-
-        .acrylic::before,
-        .acrylic::after {
-            content: "";
-            position: absolute;
-            inset: 9px;
-            border: 2px solid rgba(255, 255, 255, 0.75);
-        }
-
-        .switch {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            border: 8px solid #b7c5d0;
-            background: radial-gradient(circle, #eee 30%, #697b8b 35%, #e0e8ed 65%);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-        }
-
-        .switch::after {
-            content: "";
-            position: absolute;
-            width: 26px;
-            height: 12px;
-            background: #b52929;
-            transform: rotate(-30deg);
-            left: 75px;
-            top: 65px;
-            border-radius: 4px;
-        }
-
-        .usb-cable {
-            width: 65px;
-            height: 65px;
-            border: 8px solid #222;
-            border-radius: 50%;
-            position: relative;
-            box-shadow: 0 0 0 2px #aaa;
-        }
-
-        .usb-cable::after {
-            content: "";
-            position: absolute;
-            width: 17px;
-            height: 12px;
-            right: -9px;
-            bottom: 0;
-            background: #ccc;
-            border: 3px solid #555;
-            border-radius: 5px;
-            transform: rotate(40deg);
-        }
-
-        .silicone {
-            width: 105px;
-            height: 66px;
-            border-radius: 7px;
-            background:
-                radial-gradient(circle, #555 3px, transparent 4px) 0 0 / 14px 14px,
-                #181818;
-            transform: rotate(-5deg);
-            box-shadow: 0 8px 8px rgba(0, 0, 0, 0.3);
-        }
-
-        .adapter {
-            width: 80px;
-            height: 65px;
-            background: linear-gradient(135deg, #292929, #080808);
-            border-radius: 8px;
-            position: relative;
-            box-shadow: 0 8px 9px rgba(0, 0, 0, 0.3);
-        }
-
-        .adapter::before {
-            content: "";
-            position: absolute;
-            left: -9px;
-            top: 20px;
-            width: 10px;
-            height: 25px;
-            background: #aaa;
-            border-radius: 3px;
-        }
-
-        .adapter::after {
-            content: "USB";
-            position: absolute;
-            right: 9px;
-            top: 25px;
-            font-size: 8px;
-            color: #61b4b1;
-            font-weight: bold;
-        }
-
-        .solder {
-            width: 80px;
-            height: 68px;
-            border-radius: 50%;
-            border: 9px solid #bfc5cd;
-            background: repeating-radial-gradient(
-                circle,
-                #e8e8e8 0 2px,
-                #989da5 3px 5px
-            );
-            box-shadow: inset 0 0 0 5px #666;
-        }
-
-        /* =====================================
-           PÁGINA: APLICABILIDADE
-        ===================================== */
-
-        #work {
-            min-height: 100vh;
-            padding: 85px 8% 60px;
-            background: linear-gradient(
-                110deg,
-                #24204d 0%,
-                #b77cbd 32%,
-                #154b9f 68%,
-                #0750ad 100%
-            );
-        }
-
-        #work .page-title {
-            margin-bottom: 30px;
-        }
-
-        .work-content {
-            max-width: 1150px;
-            margin: 0 auto;
-        }
-
-        .work-content p {
-            font-size: clamp(13px, 1.15vw, 16px);
-            line-height: 1.45;
-            font-weight: 600;
-            text-align: justify;
-            margin-bottom: 20px;
-        }
-
-        /* =====================================
-           MENU: SEGUIMOS NO CAMINHO
-        ===================================== */
-
-        .menu-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            display: grid;
-            grid-template-columns: 46% 54%;
-            visibility: hidden;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.35s ease, visibility 0.35s ease;
-        }
-
-        .menu-overlay.open {
-            visibility: visible;
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .menu-left {
-            background: #c5ccff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 40px;
-            transform: translateX(-35px);
-            transition: transform 0.65s cubic-bezier(.2,.8,.2,1);
-        }
-
-        .menu-left p {
-            color: #080808;
-            font-family: 'Great Vibes', cursive;
-            font-size: clamp(2.4rem, 5vw, 5rem);
-            text-align: center;
-            white-space: nowrap;
-        }
-
-        .menu-right {
-            background: #2b70d5;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(40px, 7vw, 95px);
-            padding: 50px 20px;
-            transform: translateX(35px);
-            transition: transform 0.65s cubic-bezier(.2,.8,.2,1);
-        }
-
-        .menu-overlay.open .menu-left,
-        .menu-overlay.open .menu-right {
-            transform: translateX(0);
-        }
-
-        .menu-option {
-            width: min(280px, 85%);
-            max-width: 300px;
-            min-height: 55px;
-            padding: 16px 25px;
-            font-size: 13px;
-            text-align: center;
-        }
-
-        .menu-close {
-            position: absolute;
-            top: 20px;
-            right: 25px;
-            z-index: 3;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(0, 0, 0, 0.15);
-            color: white;
-            font-size: 27px;
-            line-height: 1;
-            transition: 0.25s;
-        }
-
-        .menu-close:hover {
-            transform: rotate(90deg);
-            background: rgba(0, 0, 0, 0.3);
-        }
-
-        /* =====================================
-           ANIMAÇÃO: PÁGINA DE LIVRO BRANCA
-           Utilizada ao selecionar uma opção
-           dentro do menu Seguimos no caminho.
-        ===================================== */
-
-        .book-transition {
-            position: fixed;
-            inset: 0;
-            z-index: 200;
-            perspective: 1800px;
-            pointer-events: none;
-            display: none;
-        }
-
-        .book-transition.active {
-            display: block;
-        }
-
-        .book-paper {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                90deg,
-                #eeeeee 0%,
-                #ffffff 12%,
-                #ffffff 85%,
-                #e8e8e8 100%
-            );
-            transform-origin: left center;
-            backface-visibility: hidden;
-            box-shadow: 0 0 35px rgba(0, 0, 0, 0.25);
-        }
-
-        .book-transition.active .book-paper {
-            animation: bookFlip 1s cubic-bezier(.65, 0, .35, 1) forwards;
-        }
-
-        .book-paper::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 35px;
-            background: linear-gradient(
-                90deg,
-                rgba(0, 0, 0, 0.13),
-                transparent
-            );
-        }
-
-        @keyframes bookFlip {
-            0% {
-                transform: rotateY(0deg);
-            }
-
-            35% {
-                transform: rotateY(-35deg);
-            }
-
-            100% {
-                transform: rotateY(-180deg);
-            }
-        }
-
-        /* =====================================
-           ANIMAÇÃO: PORTAS DA PÁGINA INICIAL
-        ===================================== */
-
-        .door-transition {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 200;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .door-transition.active {
-            display: flex;
-        }
-
-        .door {
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(130deg, #286ed0, #061951);
-            position: relative;
-        }
-
-        .door.left {
-            border-right: 1px solid rgba(255, 255, 255, 0.3);
-        }
-
-        .door.right {
-            border-left: 1px solid rgba(255, 255, 255, 0.3);
-        }
-
-        .door-transition.active .door.left {
-            animation: openLeft 0.85s cubic-bezier(.7, 0, .3, 1) forwards;
-        }
-
-        .door-transition.active .door.right {
-            animation: openRight 0.85s cubic-bezier(.7, 0, .3, 1) forwards;
-        }
-
-        @keyframes openLeft {
-            to {
-                transform: translateX(-105%);
-            }
-        }
-
-        @keyframes openRight {
-            to {
-                transform: translateX(105%);
-            }
-        }
-
-        /* =====================================
-           RESPONSIVIDADE
-        ===================================== */
-
-        @media (max-width: 800px) {
-            #home {
-                padding: 45px 5% 25px;
-            }
-
-            .home-title h1 {
-                letter-spacing: -3px;
-            }
-
-            .home-title .pap-title {
-                letter-spacing: -4px;
-            }
-
-            .home-buttons {
-                flex-direction: column;
-                gap: 18px;
-                margin-top: 35px;
-            }
-
-            .main-button {
-                width: min(280px, 90%);
-            }
-
-            #about {
-                padding: 85px 7% 45px;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            .about-illustrations {
-                flex-direction: row;
-                gap: 45px;
-                margin-top: 15px;
-            }
-
-            #materials {
-                padding: 85px 5% 45px;
-            }
-
-            .materials-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 35px 15px;
-            }
-
-            #work {
-                padding: 85px 7% 45px;
-            }
-        }
-
-        @media (max-width: 500px) {
-            .menu-overlay {
-                grid-template-columns: 1fr;
-                grid-template-rows: 35% 65%;
-            }
-
-            .menu-left {
-                padding: 15px;
-            }
-
-            .menu-left p {
-                font-size: 3rem;
-            }
-
-            .menu-right {
-                gap: 30px;
-                padding: 35px 15px;
-            }
-
-            .menu-option {
-                width: min(280px, 85%);
-                min-height: 52px;
-            }
-
-            .materials-grid {
-                grid-template-columns: 1fr;
-                gap: 35px;
-            }
-
-            .material-art {
-                width: 150px;
-                height: 95px;
-            }
-
-            .material-card p {
-                max-width: 300px;
-            }
-
-            .page-title {
-                font-size: 2rem;
-            }
-
-            .author {
-                font-size: 17px;
-            }
-
-            .about-text p,
-            .work-content p {
-                font-size: 14px;
-                line-height: 1.4;
-            }
-
-            .charger-illustration {
-                width: 140px;
-                height: 85px;
-            }
-
-            .phone-illustration {
-                width: 60px;
-                height: 110px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>O meu projeto PAP</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap");
+
+    :root {
+      --azul: #2f72d5;
+      --azul-escuro: #063c91;
+      --azul-claro: #159bd4;
+      --roxo: #9146f4;
+      --lavanda: #c2c8fa;
+      --branco: #ffffff;
+      --preto: #071426;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--azul-escuro);
+    }
+
+    button {
+      border: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* Todas as páginas ocupam o ecrã inteiro */
+    .pagina {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateX(100%);
+      transition:
+        transform 0.75s cubic-bezier(0.77, 0, 0.18, 1),
+        opacity 0.4s ease,
+        visibility 0.75s;
+      z-index: 1;
+    }
+
+    .pagina.ativa {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(0);
+      z-index: 3;
+    }
+
+    .pagina.sai {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(-100%);
+      z-index: 2;
+    }
+
+    /* Botão dos três traços */
+    .botao-menu {
+      position: fixed;
+      top: 22px;
+      left: 22px;
+      z-index: 100;
+      width: 34px;
+      height: 30px;
+      padding: 3px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: transparent;
+    }
+
+    .botao-menu span {
+      display: block;
+      width: 29px;
+      height: 3px;
+      border-radius: 20px;
+      background: var(--preto);
+      transition: 0.3s ease;
+    }
+
+    .pagina-capa .botao-menu span,
+    .pagina-trabalho .botao-menu span {
+      background: var(--branco);
+    }
+
+    .botao-menu.aberto span:nth-child(1) {
+      transform: translateY(10px) rotate(45deg);
+    }
+
+    .botao-menu.aberto span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .botao-menu.aberto span:nth-child(3) {
+      transform: translateY(-10px) rotate(-45deg);
+    }
+
+    /*
+      MENU CONTEXTUAL EM ECRÃ INTEIRO
+
+      Esta é a primeira página contextual:
+      lado esquerdo lavanda com "Seguimos no caminho..."
+      lado direito azul com os três botões.
+    */
+    .menu-contextual {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: grid;
+      grid-template-columns: 46.2% 53.8%;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(100%);
+      transition:
+        transform 0.7s cubic-bezier(0.77, 0, 0.18, 1),
+        opacity 0.35s ease,
+        visibility 0.7s;
+    }
+
+    .menu-contextual.aberto {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .menu-esquerdo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px;
+      background: var(--lavanda);
+    }
+
+    .menu-esquerdo h1 {
+      color: #050505;
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(2.5rem, 5.3vw, 5.4rem);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .menu-direito {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(50px, 9vh, 95px);
+      padding: 40px;
+      background: var(--azul);
+    }
+
+    .opcao-menu {
+      width: min(85%, 285px);
+      min-height: 50px;
+      padding: 13px 22px;
+      color: var(--branco);
+      font-size: clamp(0.7rem, 1.15vw, 1rem);
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+      border-radius: 35px;
+      background: linear-gradient(90deg, #9146f4, #9c4df4);
+      box-shadow: 0 7px 18px rgba(70, 15, 160, 0.35);
+      transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .opcao-menu:hover {
+      transform: scale(1.06);
+      background: linear-gradient(90deg, #a65cff, #bd68ff);
+      box-shadow: 0 10px 24px rgba(70, 15, 160, 0.55);
+    }
+
+    /* Efeito de virar uma folha branca */
+    .folha-branca {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform-origin: left center;
+      transform: perspective(1800px) rotateY(90deg);
+      background:
+        linear-gradient(
+          90deg,
+          #ffffff 0%,
+          #ffffff 45%,
+          #eeeeee 49%,
+          #cfcfcf 50%,
+          #ffffff 53%,
+          #ffffff 100%
+        );
+      box-shadow: 15px 0 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .folha-branca.virar {
+      visibility: visible;
+      animation: virarFolha 1.15s cubic-bezier(0.77, 0, 0.18, 1) forwards;
+    }
+
+    @keyframes virarFolha {
+      0% {
+        opacity: 1;
+        transform: perspective(1800px) rotateY(90deg);
+      }
+
+      45% {
+        opacity: 1;
+        transform: perspective(1800px) rotateY(0deg);
+      }
+
+      70% {
+        opacity: 1;
+        transform: perspective(1800px) rotateY(0deg);
+      }
+
+      100% {
+        opacity: 0;
+        transform: perspective(1800px) rotateY(-90deg);
+      }
+    }
+
+    /* Página inicial */
+    .pagina-capa {
+      color: var(--branco);
+      background:
+        radial-gradient(circle at 83% 12%, rgba(234, 135, 207, 0.9), transparent 33%),
+        linear-gradient(115deg, #0752ad, #083995 50%, #782b72);
+    }
+
+    .capa-conteudo {
+      min-height: 100%;
+      padding: 70px 7vw 35px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .capa-conteudo h1 {
+      color: #5aa9ff;
+      font-size: clamp(3rem, 10vw, 8rem);
+      line-height: 0.95;
+      font-weight: 900;
+      text-shadow:
+        4px 5px 0 #193f9d,
+        7px 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .logo-pap {
+      margin: 30px 0 55px;
+      color: #241363;
+      font-size: clamp(4rem, 14vw, 9rem);
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -12px;
+      -webkit-text-stroke: 3px #ad4cff;
+      text-shadow:
+        5px 5px 0 #5e18aa,
+        9px 9px 0 #be58f0;
+    }
+
+    .botoes-capa {
+      width: min(100%, 900px);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .botao-capa {
+      min-height: 58px;
+      padding: 12px 18px;
+      color: var(--branco);
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-radius: 35px;
+      background: linear-gradient(90deg, #8e3cf2, #bd4fec);
+      box-shadow: 0 7px 18px rgba(35, 8, 105, 0.35);
+      transition: 0.25s ease;
+    }
+
+    .botao-capa:hover {
+      transform: translateY(-5px) scale(1.02);
+      filter: brightness(1.18);
+    }
+
+    .assinatura {
+      position: absolute;
+      right: 28px;
+      bottom: 18px;
+      color: #ffe9ff;
+      font-family: cursive;
+      font-size: 0.9rem;
+    }
+
+    /* Conteúdo das páginas internas */
+    .conteudo-pagina {
+      min-height: 100%;
+      padding: 80px 7vw 55px;
+      color: var(--branco);
+    }
+
+    .pagina-projeto {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(22, 166, 220, 0.65), transparent 35%),
+        linear-gradient(150deg, #08449d, #0756b0 55%, #0369bc);
+    }
+
+    .pagina-materiais {
+      background:
+        radial-gradient(circle at 75% 10%, rgba(18, 190, 226, 0.6), transparent 38%),
+        linear-gradient(135deg, #0872ca, #075cb7 50%, #119cca);
+    }
+
+    .pagina-trabalho {
+      background:
+        radial-gradient(circle at 90% 80%, rgba(249, 143, 209, 0.8), transparent 38%),
+        linear-gradient(135deg, #382978, #0876bb 55%, #e89bc9);
+    }
+
+    .titulo {
+      margin-bottom: 28px;
+      text-align: center;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: 1.05;
+      text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.25);
+    }
+
+    .texto {
+      width: min(100%, 1000px);
+      margin: auto;
+      color: #f9fcff;
+      font-size: clamp(1rem, 1.65vw, 1.25rem);
+      font-weight: 600;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    .texto p {
+      margin-bottom: 22px;
+    }
+
+    .materiais {
+      width: min(100%, 1050px);
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .material {
+      min-height: 190px;
+      padding: 20px 15px;
+      text-align: center;
+      border-radius: 18px;
+      background: rgba(0, 20, 80, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: 0.25s ease;
+    }
+
+    .material:hover {
+      transform: translateY(-5px);
+      background: rgba(0, 20, 80, 0.42);
+    }
+
+    .material .icone {
+      height: 70px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #dceaff;
+      font-size: 3.5rem;
+    }
+
+    .material h3 {
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .material p {
+      font-size: 0.85rem;
+      line-height: 1.3;
+    }
+
+    /* Responsividade */
+    @media (max-width: 760px) {
+      .menu-contextual {
+        grid-template-columns: 1fr;
+        grid-template-rows: 42% 58%;
+      }
+
+      .menu-esquerdo {
+        padding: 20px;
+      }
+
+      .menu-esquerdo h1 {
+        font-size: clamp(2.5rem, 11vw, 4rem);
+      }
+
+      .menu-direito {
+        gap: 25px;
+        padding: 25px 15px;
+      }
+
+      .opcao-menu {
+        width: min(80%, 300px);
+      }
+
+      .botoes-capa {
+        grid-template-columns: 1fr;
+        width: min(90%, 330px);
+        gap: 12px;
+      }
+
+      .logo-pap {
+        margin: 30px 0 40px;
+      }
+
+      .materiais {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .texto {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .materiais {
+        grid-template-columns: 1fr;
+      }
+
+      .assinatura {
+        right: 15px;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <main>
-
-        <!-- =================================
-             PÁGINA PRINCIPAL
-        ================================== -->
-
-        <section class="screen active" id="home">
-
-            <div class="home-title">
-                <h1>O meu projeto</h1>
-                <div class="pap-title">PAP</div>
-            </div>
-
-            <div class="home-buttons">
-
-                <button class="main-button" data-go="materials">
-                    Os materiais usados<br> no projeto
-                </button>
-
-                <button class="main-button" data-go="about">
-                    Sobre o projeto
-                </button>
-
-                <button class="main-button" data-go="work">
-                    Aplicabilidade no contexto<br> de trabalho
-                </button>
-
-            </div>
-
-            <p class="author">
-                Criado pela aluna · Galéana Fernandes
-            </p>
-
-        </section>
-
-
-        <!-- =================================
-             PÁGINA SOBRE O PROJETO
-        ================================== -->
-
-        <section class="screen" id="about">
-
-            <header class="page-header">
-
-                <button class="menu-toggle" aria-label="Abrir menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-
-                <button class="home-link" data-home>
-                    O meu projeto PAP
-                </button>
-
-            </header>
-
-            <h2 class="page-title">Sobre o Projeto</h2>
-
-            <div class="about-content">
-
-                <div class="about-text">
-
-                    <p>
-                        No meu projeto de Prova de Aptidão Profissional (PAP),
-                        optei por desenvolver um carregador por indução, uma
-                        tecnologia cada vez mais presente no nosso dia a dia.
-                        A escolha deste tema surgiu da necessidade de encontrar
-                        uma solução prática e cómoda para carregar dispositivos
-                        móveis, reduzindo a dependência dos cabos tradicionais
-                        e os inconvenientes associados ao seu transporte e
-                        utilização.
-                    </p>
-
-                    <p>
-                        Atualmente, os smartphones e outros dispositivos
-                        eletrónicos são ferramentas indispensáveis, mas a sua
-                        autonomia continua a ser uma preocupação constante.
-                        Quando a bateria atinge níveis baixos e não estamos em
-                        casa, nem sempre temos um carregador ou cabo disponível.
-                        Neste contexto, o carregamento por indução apresenta-se
-                        como uma alternativa simples, segura e eficiente.
-                    </p>
-
-                    <p>
-                        Este projeto pretende demonstrar o funcionamento desta
-                        tecnologia e a sua utilidade em diversos locais públicos,
-                        como transportes, aeroportos, bibliotecas, centros
-                        comerciais ou espaços de lazer, onde a necessidade de
-                        carregar equipamentos eletrónicos é cada vez mais
-                        frequente. Desta forma, o carregador por indução
-                        contribui para uma maior comodidade dos utilizadores,
-                        eliminando a necessidade de transportar acessórios
-                        adicionais e tornando o processo de carregamento mais
-                        rápido e prático.
-                    </p>
-
-                    <p>
-                        Com a realização deste trabalho, pretendo aplicar os
-                        conhecimentos adquiridos ao longo da minha formação,
-                        explorando uma tecnologia inovadora que tem vindo a
-                        ganhar destaque no mundo atual e que poderá desempenhar
-                        um papel cada vez mais importante no futuro.
-                    </p>
-
-                </div>
-
-                <div class="about-illustrations">
-
-                    <div class="charger-illustration"></div>
-
-                    <div class="phone-illustration" aria-hidden="true">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================
-             PÁGINA DOS MATERIAIS
-        ================================== -->
-
-        <section class="screen" id="materials">
-
-            <header class="page-header">
-
-                <button class="menu-toggle" aria-label="Abrir menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-
-                <button class="home-link" data-home>
-                    O meu projeto PAP
-                </button>
-
-            </header>
-
-            <h2 class="page-title">Os materiais necessários</h2>
-
-            <div class="materials-grid">
-
-                <!-- Material 1 -->
-
-                <article class="material-card">
-
-                    <div class="material-art">
-                        <div class="coil"></div>
-                    </div>
-
-                    <h3>
-                        Módulo transmissor Qi 15W (Waveshare)
-                    </h3>
-
-                    <p>
-                        Para criar o campo magnético para transferência
-                        de energia ao carregamento do telefone.
-                    </p>
-
-                </article>
-
-
-                <!-- Material 2 -->
-
-                <article class="material-card">
-
-                    <div class="material-art">
-                        <div class="acrylic"></div>
-                    </div>
-
-                    <h3>
-                        Acrílico Cast 5mm
-                    </h3>
-
-                    <p>
-                        É o material em plástico rígido para fabricar
-                        a estrutura externa do invólucro.
-                    </p>
-
-                </article>
-
-
-                <!-- Material 3 -->
-
-                <article class="material-card">
-
-                    <div class="material-art">
-                        <div class="switch"></div>
-                    </div>
-
-                    <h3>
-                        Interruptor metálico com LED (inox)
-                    </h3>
-
-                    <p>
-                        Para alimentar ou cortar a alimentação do carregador
-                        e indica uma luzinha que indica se o aparelho está
-                        em tensão (pronto para funcionar).
-                    </p>
-
-                </article>
-
-
-                <!-- Material 4 -->
-
-                <article class="material-card">
-
-                    <div class="material-art">
-                        <div class="usb-cable"></div>
-                    </div>
-
-                    <h3>
-                        Cabo USB-C (Baseus)
-                    </h3>
-
-                    <p>
-                        Para transportar a corrente elétrica desde a ficha
-                        até à placa eletrónica do módulo.
-                    </p>
-
-                </article>
-
-
-                <!-- Material 5 -->
-
-                <article class="material-card">
-
-                    <div class="material-art">
-                        <div class="silicone"></div>
-                    </div>
-
-                    <h3>
-                        Pés de silicone 3M Bumpon SJ5012
-                    </h3>
-
-                    <p>
-                        Colocam-se por baixo da caixa para evitar que
-                        o carregador escorregue na mesa.
-                    </p>
-
-                </article>
-
-
-                <!-- Material 6 -->
-
-                <article class="material-card">
-
-                    <div class="material-art">
-                        <div class="adapter"></div>
-                    </div>
-
-                    <h3>
-                        Adaptador de carregamento rápido Anker 30W
-                    </h3>
-
-                    <p>
-                        Para fornecer a potência elétrica necessária em
-                        9V ou 12V. É importante para que o módulo
-                        transmissor possa ativar o carregamento rápido a 15W.
-                    </p>
-
-                </article>
-
-
-                <!-- Material 7 -->
-
-                <article class="material-card">
-
-                    <div class="material-art">
-                        <div class="solder"></div>
-                    </div>
-
-                    <h3>
-                        Fio de solda estanho 60/40 (Sn60 Pb40)
-                    </h3>
-
-                    <p>
-                        Com núcleo de fluxo de resina, diâmetro de 0,8 mm
-                        ou 1,0 mm, para soldar os fios condutores. Estes
-                        permitem fazer as conexões físicas.
-                    </p>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================
-             PÁGINA DE APLICABILIDADE
-        ================================== -->
-
-        <section class="screen" id="work">
-
-            <header class="page-header">
-
-                <button class="menu-toggle" aria-label="Abrir menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-
-                <button class="home-link" data-home>
-                    O meu projeto PAP
-                </button>
-
-            </header>
-
-            <h2 class="page-title">
-                Aplicabilidade no contexto de Trabalho
-            </h2>
-
-            <div class="work-content">
-
-                <p>
-                    O desenvolvimento deste projeto permitiu-me aplicar
-                    conhecimentos e competências diretamente relacionados com
-                    a área de Eletrónica, Automação e Computadores, aproximando-me
-                    de situações que poderei encontrar no meu futuro profissional.
-                    A conceção e montagem de um carregador por indução envolveu
-                    o planeamento do projeto, a seleção de materiais, a realização
-                    de ligações elétricas, a montagem da estrutura e a verificação
-                    do correto funcionamento do equipamento.
-                </p>
-
-                <p>
-                    No contexto de trabalho, é cada vez mais frequente a utilização
-                    de tecnologias sem fios em equipamentos eletrónicos, sistemas
-                    de automação e dispositivos inteligentes.
-                </p>
-
-                <p>
-                    O carregamento por indução é uma tecnologia presente em
-                    smartphones, relógios inteligentes, auscultadores sem fios
-                    e outros equipamentos eletrónicos de uso diário, tornando-se
-                    uma solução cada vez mais procurada pela sua simplicidade e
-                    comodidade.
-                </p>
-
-                <p>
-                    A realização deste projeto permitiu-me desenvolver competências
-                    técnicas importantes, nomeadamente a interpretação de
-                    especificações técnicas, a montagem de componentes eletrónicos,
-                    a realização de soldaduras, a utilização de ferramentas de
-                    fabrico e o cumprimento de normas de segurança. Estas são
-                    competências fundamentais para um Técnico de Eletrónica,
-                    Automação e Computadores, sendo frequentemente exigidas em
-                    atividades de instalação, manutenção e reparação de equipamentos
-                    eletrónicos.
-                </p>
-
-                <p>
-                    Além dos conhecimentos técnicos, este trabalho ajudou-me a
-                    melhorar capacidades de organização, resolução de problemas
-                    e autonomia. Durante o desenvolvimento do projeto foi
-                    necessário ultrapassar dificuldades, tomar decisões e encontrar
-                    soluções adequadas para garantir o correto funcionamento do
-                    carregador. Estas competências são essenciais em qualquer
-                    ambiente profissional, onde a capacidade de adaptação e de
-                    resolução de problemas desempenha um papel importante.
-                </p>
-
-                <p>
-                    Por fim, considero que esta PAP teve uma grande importância
-                    para a minha formação, pois permitiu-me aplicar, na prática,
-                    conhecimentos adquiridos ao longo do curso e compreender
-                    melhor a forma como as tecnologias eletrónicas podem ser
-                    utilizadas para criar soluções úteis e inovadoras para o
-                    dia a dia. Esta experiência contribuiu para o meu projeto.
-                </p>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- =====================================
-         JANELA DO MENU
-         SEGUIMOS NO CAMINHO...
-    ====================================== -->
-
-    <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
-
-        <button class="menu-close" id="closeMenu" aria-label="Fechar menu">
-            ×
+  <!-- Efeito branco da página do livro -->
+  <div class="folha-branca"></div>
+
+  <!-- PÁGINA PRINCIPAL / PRIMEIRO ECRÃ -->
+  <section id="inicio" class="pagina pagina-capa ativa">
+
+    <button class="botao-menu" aria-label="Abrir menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="capa-conteudo">
+      <h1>O meu projeto</h1>
+
+      <div class="logo-pap">PAP</div>
+
+      <div class="botoes-capa">
+        <button class="botao-capa" data-pagina="materiais">
+          OS MATERIAIS USADOS<br />
+          NO PROJETO
         </button>
 
-        <div class="menu-left">
-            <p>Seguimos no caminho...</p>
-        </div>
+        <button class="botao-capa" data-pagina="projeto">
+          SOBRE O PROJETO
+        </button>
 
-        <div class="menu-right">
-
-            <button class="menu-option" data-go="about">
-                Sobre o projeto
-            </button>
-
-            <button class="menu-option" data-go="materials">
-                Os materiais usados<br> no projeto
-            </button>
-
-            <button class="menu-option" data-go="work">
-                Aplicabilidade no contexto<br> de trabalho
-            </button>
-
-        </div>
-
+        <button class="botao-capa" data-pagina="trabalho">
+          APLICABILIDADE NO CONTEXTO<br />
+          DE TRABALHO
+        </button>
+      </div>
     </div>
 
+    <div class="assinatura">
+      Criado pela aluna: Galéana Fernandes
+    </div>
+  </section>
 
-    <!-- =====================================
-         FOLHA BRANCA: ANIMAÇÃO DE LIVRO
-    ====================================== -->
+  <!-- PÁGINA SOBRE O PROJETO -->
+  <section id="projeto" class="pagina pagina-projeto">
 
-    <div class="book-transition" id="bookTransition">
-        <div class="book-paper"></div>
+    <button class="botao-menu" aria-label="Abrir menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="conteudo-pagina">
+      <h2 class="titulo">Sobre o Projeto</h2>
+
+      <div class="texto">
+        <p>
+          No meu projeto de Prova de Aptidão Profissional (PAP), optei por
+          desenvolver um carregador por indução, uma tecnologia cada vez mais
+          presente no nosso dia a dia.
+        </p>
+
+        <p>
+          A escolha desta tecnologia surgiu da necessidade de encontrar uma
+          solução prática e cómoda para carregar dispositivos móveis, reduzindo
+          a dependência dos cabos tradicionais e os inconvenientes associados
+          ao seu transporte e utilização.
+        </p>
+
+        <p>
+          Atualmente, os smartphones e outros dispositivos eletrónicos são
+          ferramentas indispensáveis. Neste contexto, o carregamento por
+          indução apresenta-se como uma alternativa simples, segura e eficiente.
+        </p>
+
+        <p>
+          Este projeto pretende demonstrar o funcionamento desta tecnologia e a
+          sua utilidade em espaços públicos, como transportes, aeroportos,
+          bibliotecas, centros comerciais e espaços de lazer.
+        </p>
+
+        <p>
+          Com a realização deste trabalho, pretendo aplicar os conhecimentos
+          adquiridos ao longo da minha formação, explorando uma tecnologia
+          inovadora e importante para o futuro.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PÁGINA DOS MATERIAIS -->
+  <section id="materiais" class="pagina pagina-materiais">
+
+    <button class="botao-menu" aria-label="Abrir menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="conteudo-pagina">
+      <h2 class="titulo">Os materiais necessários</h2>
+
+      <div class="materiais">
+        <article class="material">
+          <div class="icone">◉</div>
+          <h3>Módulo transmissor Qi</h3>
+          <p>Cria o campo magnético necessário para transmitir energia.</p>
+        </article>
+
+        <article class="material">
+          <div class="icone">▣</div>
+          <h3>Acrílico cast 5 mm</h3>
+          <p>Utilizado para fabricar a base e proteger os componentes.</p>
+        </article>
+
+        <article class="material">
+          <div class="icone">◈</div>
+          <h3>Interruptor metálico</h3>
+          <p>Permite ligar e desligar o circuito de forma prática.</p>
+        </article>
+
+        <article class="material">
+          <div class="icone">⌁</div>
+          <h3>Cabo USB-C</h3>
+          <p>Fornece energia ao circuito eletrónico do módulo.</p>
+        </article>
+
+        <article class="material">
+          <div class="icone">▰</div>
+          <h3>Adaptador de carga rápida</h3>
+          <p>Fornece a corrente necessária ao carregador.</p>
+        </article>
+
+        <article class="material">
+          <div class="icone">▦</div>
+          <h3>Pés de silicone</h3>
+          <p>Evitam que a caixa deslize sobre a superfície.</p>
+        </article>
+
+        <article class="material">
+          <div class="icone">●</div>
+          <h3>Fio de solda</h3>
+          <p>Utilizado para realizar as ligações elétricas.</p>
+        </article>
+
+        <article class="material">
+          <div class="icone">⚡</div>
+          <h3>Componentes eletrónicos</h3>
+          <p>Responsáveis pelo funcionamento do sistema.</p>
+        </article>
+
+        <article class="material">
+          <div class="icone">🔧</div>
+          <h3>Ferramentas</h3>
+          <p>Necessárias para a montagem e o acabamento.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PÁGINA DE APLICABILIDADE -->
+  <section id="trabalho" class="pagina pagina-trabalho">
+
+    <button class="botao-menu" aria-label="Abrir menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="conteudo-pagina">
+      <h2 class="titulo">
+        Aplicabilidade no contexto de Trabalho
+      </h2>
+
+      <div class="texto">
+        <p>
+          O desenvolvimento deste projeto permitiu-me aplicar conhecimentos e
+          competências diretamente relacionados com a área de Eletrónica,
+          Automação e Computadores.
+        </p>
+
+        <p>
+          A conceção e montagem de um carregador por indução envolveu o
+          planeamento do projeto, a seleção de materiais, a realização de
+          ligações elétricas, a montagem da estrutura e a verificação do correto
+          funcionamento.
+        </p>
+
+        <p>
+          No contexto de trabalho, é cada vez mais frequente a utilização de
+          tecnologias sem fios em equipamentos eletrónicos, sistemas de
+          automação e dispositivos inteligentes.
+        </p>
+
+        <p>
+          O carregamento por indução está presente em smartphones, relógios
+          inteligentes, auscultadores sem fios e outros equipamentos eletrónicos.
+        </p>
+
+        <p>
+          Este projeto permitiu-me desenvolver competências técnicas importantes,
+          como a interpretação de esquemas, a montagem de componentes, a
+          realização de soldaduras e a resolução de problemas.
+        </p>
+
+        <p>
+          Para além dos conhecimentos técnicos, este trabalho ajudou-me a
+          melhorar a organização, a autonomia, a responsabilidade e a capacidade
+          de desenvolver um projeto completo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU CONTEXTUAL EM ECRÃ INTEIRO -->
+  <div class="menu-contextual" aria-hidden="true">
+
+    <div class="menu-esquerdo">
+      <h1>Seguimos no caminho...</h1>
     </div>
 
+    <div class="menu-direito">
 
-    <!-- =====================================
-         PORTAS: TRANSIÇÃO DA PÁGINA INICIAL
-    ====================================== -->
+      <button class="opcao-menu" data-pagina="projeto">
+        SOBRE O PROJETO
+      </button>
 
-    <div class="door-transition" id="doorTransition">
-        <div class="door left"></div>
-        <div class="door right"></div>
+      <button class="opcao-menu" data-pagina="materiais">
+        OS MATERIAIS USADOS<br />
+        NO PROJETO
+      </button>
+
+      <button class="opcao-menu" data-pagina="trabalho">
+        APLICABILIDADE NO CONTEXTO<br />
+        DE TRABALHO
+      </button>
+
     </div>
+  </div>
 
+  <script>
+    const paginas = document.querySelectorAll(".pagina");
+    const botoesMenu = document.querySelectorAll(".botao-menu");
+    const menuContextual = document.querySelector(".menu-contextual");
+    const folhaBranca = document.querySelector(".folha-branca");
+    const botoesNavegacao = document.querySelectorAll("[data-pagina]");
 
-    <!-- =====================================
-         JAVASCRIPT
-    ====================================== -->
+    let paginaAtual = document.querySelector(".pagina.ativa");
+    let navegacaoBloqueada = false;
 
-    <script>
+    function abrirMenu() {
+      menuContextual.classList.add("aberto");
+      menuContextual.setAttribute("aria-hidden", "false");
 
-        const pages = {
-            home: document.getElementById("home"),
-            about: document.getElementById("about"),
-            materials: document.getElementById("materials"),
-            work: document.getElementById("work")
-        };
+      botoesMenu.forEach((botao) => {
+        botao.classList.add("aberto");
+      });
+    }
 
-        const menuOverlay = document.getElementById("menuOverlay");
-        const closeMenuButton = document.getElementById("closeMenu");
+    function fecharMenu() {
+      menuContextual.classList.remove("aberto");
+      menuContextual.setAttribute("aria-hidden", "true");
 
-        const bookTransition = document.getElementById("bookTransition");
-        const doorTransition = document.getElementById("doorTransition");
+      botoesMenu.forEach((botao) => {
+        botao.classList.remove("aberto");
+      });
+    }
 
-        let currentPage = "home";
-        let isAnimating = false;
+    function mudarPagina(idPagina) {
+      if (navegacaoBloqueada) return;
 
+      const novaPagina = document.getElementById(idPagina);
 
-        /* =====================================
-           MOSTRAR UMA PÁGINA
-        ====================================== */
+      if (!novaPagina || novaPagina === paginaAtual) {
+        fecharMenu();
+        return;
+      }
 
-        function displayPage(pageName) {
+      navegacaoBloqueada = true;
 
-            Object.entries(pages).forEach(([name, page]) => {
+      /*
+        1. Fecha o menu contextual.
+        2. A folha branca vira como uma página de livro.
+        3. Durante o movimento, troca para a página escolhida.
+      */
+      fecharMenu();
 
-                const isActive = name === pageName;
+      folhaBranca.classList.remove("virar");
 
-                page.classList.toggle("active", isActive);
-                page.setAttribute("aria-hidden", String(!isActive));
+      // Reinicia a animação corretamente
+      void folhaBranca.offsetWidth;
 
-            });
+      folhaBranca.classList.add("virar");
 
-            currentPage = pageName;
+      setTimeout(() => {
+        paginaAtual.classList.remove("ativa");
+        paginaAtual.classList.add("sai");
 
-            window.scrollTo({
-                top: 0,
-                behavior: "instant"
-            });
+        novaPagina.classList.remove("sai");
+        novaPagina.classList.add("ativa");
+        novaPagina.scrollTop = 0;
 
-        }
+        paginaAtual = novaPagina;
+      }, 500);
 
-
-        /* =====================================
-           ABRIR MENU
-        ====================================== */
-
-        function openMenu() {
-
-            if (isAnimating) return;
-
-            menuOverlay.classList.add("open");
-            menuOverlay.setAttribute("aria-hidden", "false");
-
-        }
-
-
-        /* =====================================
-           FECHAR MENU
-        ====================================== */
-
-        function closeMenu() {
-
-            menuOverlay.classList.remove("open");
-            menuOverlay.setAttribute("aria-hidden", "true");
-
-        }
-
-
-        /* =====================================
-           TRANSIÇÃO COM PÁGINA BRANCA
-           QUANDO SE ESCOLHE NO MENU
-        ====================================== */
-
-        function bookPageTransition(destination) {
-
-            if (isAnimating) return;
-
-            isAnimating = true;
-
-            closeMenu();
-
-            // Coloca a página escolhida por baixo da folha branca.
-            displayPage(destination);
-
-            // Inicia a animação de virar a página.
-            bookTransition.classList.remove("active");
-
-            void bookTransition.offsetWidth;
-
-            bookTransition.classList.add("active");
-
-            setTimeout(() => {
-
-                bookTransition.classList.remove("active");
-                isAnimating = false;
-
-            }, 1050);
-
-        }
-
-
-        /* =====================================
-           TRANSIÇÃO DA PÁGINA PRINCIPAL
-           ANIMAÇÃO DE DUAS PORTAS
-        ====================================== */
-
-        function doorPageTransition(destination) {
-
-            if (isAnimating) return;
-
-            isAnimating = true;
-
-            displayPage(destination);
-
-            doorTransition.classList.remove("active");
-
-            void doorTransition.offsetWidth;
-
-            doorTransition.classList.add("active");
-
-            setTimeout(() => {
-
-                doorTransition.classList.remove("active");
-                isAnimating = false;
-
-            }, 900);
-
-        }
-
-
-        /* =====================================
-           ESCOLHER UMA DAS TRÊS OPÇÕES
-        ====================================== */
-
-        document.querySelectorAll("[data-go]").forEach(button => {
-
-            button.addEventListener("click", () => {
-
-                const destination = button.dataset.go;
-
-                if (!pages[destination]) return;
-
-                if (menuOverlay.classList.contains("open")) {
-
-                    // Opção escolhida dentro de "Seguimos no caminho..."
-                    // Animação de virar uma página branca de um livro.
-
-                    if (destination === currentPage) {
-                        closeMenu();
-                        return;
-                    }
-
-                    bookPageTransition(destination);
-
-                } else {
-
-                    // Opção escolhida no menu principal.
-                    // Animação das duas portas a abrirem.
-
-                    if (destination === currentPage) return;
-
-                    doorPageTransition(destination);
-
-                }
-
-            });
-
+      setTimeout(() => {
+        paginas.forEach((pagina) => {
+          if (pagina !== paginaAtual) {
+            pagina.classList.remove("sai");
+          }
         });
 
+        folhaBranca.classList.remove("virar");
+        navegacaoBloqueada = false;
+      }, 1200);
+    }
 
-        /* =====================================
-           BOTÕES DE MENU NAS PÁGINAS
-        ====================================== */
+    botoesMenu.forEach((botao) => {
+      botao.addEventListener("click", () => {
+        const menuEstaAberto = menuContextual.classList.contains("aberto");
 
-        document.querySelectorAll(".menu-toggle").forEach(button => {
+        if (menuEstaAberto) {
+          fecharMenu();
+        } else {
+          abrirMenu();
+        }
+      });
+    });
 
-            button.addEventListener("click", openMenu);
+    botoesNavegacao.forEach((botao) => {
+      botao.addEventListener("click", () => {
+        mudarPagina(botao.dataset.pagina);
+      });
+    });
 
-        });
-
-
-        /* =====================================
-           BOTÃO PARA FECHAR O MENU
-        ====================================== */
-
-        closeMenuButton.addEventListener("click", closeMenu);
-
-
-        /* =====================================
-           VOLTAR À PÁGINA INICIAL
-        ====================================== */
-
-        document.querySelectorAll("[data-home]").forEach(button => {
-
-            button.addEventListener("click", () => {
-
-                if (isAnimating || currentPage === "home") return;
-
-                doorPageTransition("home");
-
-            });
-
-        });
-
-
-        /* =====================================
-           FECHAR MENU COM A TECLA ESC
-        ====================================== */
-
-        document.addEventListener("keydown", event => {
-
-            if (event.key === "Escape") {
-                closeMenu();
-            }
-
-        });
-
-
-        /* =====================================
-           INICIAR NA PÁGINA PRINCIPAL
-        ====================================== */
-
-        displayPage("home");
-
-    </script>
+    document.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape") {
+        fecharMenu();
+      }
+    });
+  </script>
 
 </body>
 </html>
+```
