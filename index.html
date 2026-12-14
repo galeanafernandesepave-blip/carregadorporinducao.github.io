@@ -1,608 +1,697 @@
-```html
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>O meu projeto PAP</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>O meu projeto PAP</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #000;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    user-select: none;
+}
+
+/* PAGES */
+
+.screen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #000;
+    isolation: isolate;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.page-frame {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    width: min(100vw, calc(100vh * 910 / 512));
+    aspect-ratio: 910 / 512;
+    overflow: hidden;
+}
+
+.page-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    pointer-events: none;
+}
+
+/* BOUTONS DE L'ACCUEIL */
+
+.home-hit {
+    position: absolute;
+    z-index: 3;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.home-hit:focus-visible,
+.menu-hit:focus-visible,
+.hamburger-hit:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+    border-radius: 30px;
+}
+
+.home-materials {
+    left: 8%;
+    top: 72.8%;
+    width: 23%;
+    height: 9%;
+}
+
+.home-about {
+    left: 36%;
+    top: 73%;
+    width: 22%;
+    height: 9%;
+}
+
+.home-work {
+    left: 64.5%;
+    top: 72.8%;
+    width: 23.5%;
+    height: 9%;
+}
+
+/* MENU SUR LES PAGES */
+
+.hamburger-hit {
+    position: absolute;
+    z-index: 4;
+    left: .5%;
+    top: .5%;
+    width: 7%;
+    height: 9.5%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* FENÊTRE SEGUIMOS NO CAMINHO */
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    isolation: isolate;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.menu-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.menu-frame {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    width: min(100vw, calc(100vh * 1366 / 768));
+    aspect-ratio: 1366 / 768;
+    overflow: hidden;
+}
+
+.menu-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    pointer-events: none;
+}
+
+/* BOUTONS INVISIBLES DU MENU */
+
+.menu-hit {
+    position: absolute;
+    z-index: 2;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.menu-about {
+    left: 65.5%;
+    top: 18.5%;
+    width: 22%;
+    height: 8.5%;
+}
+
+.menu-materials {
+    left: 66%;
+    top: 38%;
+    width: 21.5%;
+    height: 9%;
+}
+
+.menu-work {
+    left: 66%;
+    top: 57%;
+    width: 21%;
+    height: 9%;
+}
+
+/* ANIMATION DE PAGE BLANCHE */
+
+.book-turn {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: none;
+    perspective: 1800px;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.book-turn.active {
+    display: block;
+}
+
+.paper {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        #e7e7e7 0%,
+        #fff 5%,
+        #fff 92%,
+        #e8e8e8 100%
+    );
+    transform-origin: left center;
+    backface-visibility: hidden;
+    box-shadow: 12px 0 32px rgba(0,0,0,.18);
+}
+
+.book-turn.active .paper {
+    animation: turnPaper 950ms cubic-bezier(.68, 0, .32, 1) forwards;
+}
+
+@keyframes turnPaper {
+    0% {
+        transform: rotateY(0deg);
     }
 
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #0752a8;
-      font-family: Arial, sans-serif;
+    40% {
+        transform: rotateY(-32deg);
     }
 
-    button {
-      border: 0;
-      cursor: pointer;
-      background: transparent;
+    100% {
+        transform: rotateY(-180deg);
     }
+}
 
-    /*
-      IMPORTANTE:
-      Guarda estes dois ficheiros na mesma pasta que este index.html:
+/* TRANSITION DEPUIS L'ACCUEIL */
 
-      1.webp = a imagem original com as quatro páginas do site
-      2.png  = a imagem original do menu "Seguimos no caminho..."
-    */
+.door-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: none;
+    pointer-events: none;
+    overflow: hidden;
+}
 
-    .pagina {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100vh;
-      overflow: hidden;
-      visibility: hidden;
-      opacity: 0;
-      transform: translateX(100%);
-      transition:
-        transform 0.65s cubic-bezier(0.76, 0, 0.24, 1),
-        opacity 0.2s ease,
-        visibility 0.65s;
-      z-index: 1;
+.door-transition.active {
+    display: flex;
+}
+
+.door {
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(135deg, #2874d6, #071947);
+    border-color: rgba(255,255,255,.25);
+    border-style: solid;
+    border-width: 0;
+}
+
+.door.left {
+    border-right-width: 1px;
+}
+
+.door.right {
+    border-left-width: 1px;
+}
+
+.door-transition.active .door.left {
+    animation: doorLeft 780ms cubic-bezier(.7,0,.3,1) forwards;
+}
+
+.door-transition.active .door.right {
+    animation: doorRight 780ms cubic-bezier(.7,0,.3,1) forwards;
+}
+
+@keyframes doorLeft {
+    to {
+        transform: translateX(-101%);
     }
+}
 
-    .pagina.ativa {
-      visibility: visible;
-      opacity: 1;
-      transform: translateX(0);
-      z-index: 5;
+@keyframes doorRight {
+    to {
+        transform: translateX(101%);
     }
+}
 
-    .pagina.sai {
-      visibility: visible;
-      opacity: 1;
-      transform: translateX(-100%);
-      z-index: 4;
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        transition-duration: 1ms !important;
     }
-
-    /*
-      A imagem original continua a ser utilizada sem alterar
-      textos, cores, imagens ou posições do teu design.
-    */
-
-    .pagina-principal,
-    .pagina-projeto,
-    .pagina-materiais,
-    .pagina-trabalho {
-      background-image: url("1.webp");
-      background-repeat: no-repeat;
-      background-size: 100% 400%;
-      background-color: #0752a8;
-    }
-
-    .pagina-principal {
-      background-position: center top;
-    }
-
-    .pagina-projeto {
-      background-position: center 33.3333%;
-    }
-
-    .pagina-materiais {
-      background-position: center 66.6666%;
-    }
-
-    .pagina-trabalho {
-      background-position: center bottom;
-    }
-
-    /*
-      Botão original dos três traços
-    */
-
-    .menu-botao {
-      position: fixed;
-      top: 9px;
-      left: 8px;
-      z-index: 50;
-      width: 30px;
-      height: 26px;
-      padding: 2px 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .menu-botao span {
-      width: 28px;
-      height: 2px;
-      display: block;
-      background: #101010;
-      transition: 0.3s ease;
-    }
-
-    .pagina-principal .menu-botao span,
-    .pagina-trabalho .menu-botao span {
-      background: #ffffff;
-    }
-
-    .menu-botao.aberto span:nth-child(1) {
-      transform: translateY(9px) rotate(45deg);
-    }
-
-    .menu-botao.aberto span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .menu-botao.aberto span:nth-child(3) {
-      transform: translateY(-9px) rotate(-45deg);
-    }
-
-    /*
-      Botões invisíveis por cima dos botões que já existem
-      na tua imagem original.
-    */
-
-    .botao-principal {
-      position: absolute;
-      z-index: 20;
-      height: 8%;
-      border-radius: 40px;
-    }
-
-    .botao-principal-materiais {
-      top: 39%;
-      left: 10%;
-      width: 22%;
-    }
-
-    .botao-principal-projeto {
-      top: 39%;
-      left: 39%;
-      width: 21%;
-    }
-
-    .botao-principal-trabalho {
-      top: 39%;
-      left: 67%;
-      width: 22%;
-    }
-
-    /*
-      Pequena casa desenhada para voltar ao menu principal.
-      Aparece apenas nas três páginas internas.
-    */
-
-    .botao-casa {
-      position: fixed;
-      right: 22px;
-      bottom: 20px;
-      z-index: 70;
-      width: 43px;
-      height: 43px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.12);
-      transition: transform 0.25s ease, background 0.25s ease;
-    }
-
-    .pagina.ativa .botao-casa {
-      display: flex;
-    }
-
-    .pagina-principal .botao-casa {
-      display: none;
-    }
-
-    .botao-casa:hover {
-      transform: scale(1.1);
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .botao-casa svg {
-      width: 25px;
-      height: 25px;
-      fill: none;
-      stroke: white;
-      stroke-width: 2.1;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    /*
-      Menu contextual: utiliza diretamente a tua imagem 2.png.
-    */
-
-    .menu-contextual {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      visibility: hidden;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(100%);
-      transition:
-        transform 0.65s cubic-bezier(0.76, 0, 0.24, 1),
-        opacity 0.25s ease,
-        visibility 0.65s;
-
-      background-image: url("2.png");
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: cover;
-      background-color: #2f72d5;
-    }
-
-    .menu-contextual.aberto {
-      visibility: visible;
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(0);
-    }
-
-    /*
-      Áreas invisíveis exatamente por cima
-      dos três botões da imagem 2.png.
-    */
-
-    .botao-contextual {
-      position: absolute;
-      right: 13%;
-      width: 22%;
-      height: 8%;
-      border-radius: 40px;
-    }
-
-    .botao-contextual-projeto {
-      top: 19%;
-    }
-
-    .botao-contextual-materiais {
-      top: 38.5%;
-    }
-
-    .botao-contextual-trabalho {
-      top: 58%;
-    }
-
-    /*
-      EFEITO DE UMA PÁGINA BRANCA A VIRAR
-
-      É uma única folha branca.
-      Não é um livro, não são duas páginas.
-      A folha entra pela direita, gira e sai pela esquerda.
-    */
-
-    .pagina-branca {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 52%;
-      height: 100%;
-      z-index: 300;
-      pointer-events: none;
-      visibility: hidden;
-      opacity: 0;
-
-      background:
-        linear-gradient(
-          90deg,
-          #d6d6d6 0%,
-          #f7f7f7 4%,
-          #ffffff 12%,
-          #ffffff 100%
-        );
-
-      transform-origin: left center;
-      transform: translateX(100%) rotateY(0deg);
-      box-shadow: -18px 0 35px rgba(0, 0, 0, 0.27);
-    }
-
-    .pagina-branca.virar {
-      visibility: visible;
-      animation: virarPaginaBranca 1s cubic-bezier(0.76, 0, 0.24, 1) forwards;
-    }
-
-    @keyframes virarPaginaBranca {
-      0% {
-        opacity: 1;
-        transform: translateX(100%) rotateY(0deg);
-      }
-
-      25% {
-        opacity: 1;
-        transform: translateX(0) rotateY(0deg);
-      }
-
-      65% {
-        opacity: 1;
-        transform: translateX(0) rotateY(-155deg);
-      }
-
-      100% {
-        opacity: 0;
-        transform: translateX(-100%) rotateY(-180deg);
-      }
-    }
-
-    @media (max-width: 700px) {
-      .pagina-principal,
-      .pagina-projeto,
-      .pagina-materiais,
-      .pagina-trabalho {
-        background-size: auto 400%;
-        background-position-x: center;
-      }
-
-      .botao-principal-materiais {
-        left: 8%;
-        width: 38%;
-      }
-
-      .botao-principal-projeto {
-        left: 53%;
-        width: 38%;
-      }
-
-      .botao-principal-trabalho {
-        top: 47%;
-        left: 28%;
-        width: 44%;
-      }
-
-      .botao-contextual {
-        right: 10%;
-        width: 42%;
-      }
-
-      .pagina-branca {
-        width: 75%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
-  <!-- Uma única página branca a virar -->
-  <div class="pagina-branca"></div>
+<!-- PAGE D'ACCUEIL -->
 
-  <!-- MENU PRINCIPAL: usa a primeira parte da tua imagem 1.webp -->
-  <section id="inicio" class="pagina pagina-principal ativa">
+<section class="screen active" id="home" aria-label="Página inicial">
 
-    <button class="menu-botao" aria-label="Abrir menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+    <div class="page-frame">
 
-    <button
-      class="botao-principal botao-principal-materiais"
-      data-pagina="materiais"
-      aria-label="Os materiais usados no projeto">
-    </button>
+        <img
+            class="page-image"
+            src="assets/accueil.png"
+            alt="O meu projeto PAP"
+            draggable="false"
+        >
 
-    <button
-      class="botao-principal botao-principal-projeto"
-      data-pagina="projeto"
-      aria-label="Sobre o projeto">
-    </button>
+        <button
+            class="home-hit home-materials"
+            data-home-go="materials"
+            aria-label="Os materiais usados no projeto">
+        </button>
 
-    <button
-      class="botao-principal botao-principal-trabalho"
-      data-pagina="trabalho"
-      aria-label="Aplicabilidade no contexto de trabalho">
-    </button>
+        <button
+            class="home-hit home-about"
+            data-home-go="about"
+            aria-label="Sobre o projeto">
+        </button>
 
-    <!-- Não aparece no menu principal -->
-    <button class="botao-casa" aria-label="Voltar ao menu principal">
-      <svg viewBox="0 0 24 24">
-        <path d="M3 10.5 12 3l9 7.5"></path>
-        <path d="M5.5 9.5V21h13V9.5"></path>
-        <path d="M9.5 21v-6h5v6"></path>
-      </svg>
-    </button>
-  </section>
+        <button
+            class="home-hit home-work"
+            data-home-go="work"
+            aria-label="Aplicabilidade no contexto de trabalho">
+        </button>
 
-  <!-- SOBRE O PROJETO: segunda parte da imagem 1.webp -->
-  <section id="projeto" class="pagina pagina-projeto">
+    </div>
 
-    <button class="menu-botao" aria-label="Abrir menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+</section>
 
-    <button
-      class="botao-casa"
-      data-pagina="inicio"
-      aria-label="Voltar ao menu principal">
-      <svg viewBox="0 0 24 24">
-        <path d="M3 10.5 12 3l9 7.5"></path>
-        <path d="M5.5 9.5V21h13V9.5"></path>
-        <path d="M9.5 21v-6h5v6"></path>
-      </svg>
-    </button>
-  </section>
 
-  <!-- MATERIAIS: terceira parte da imagem 1.webp -->
-  <section id="materiais" class="pagina pagina-materiais">
+<!-- SOBRE O PROJETO -->
 
-    <button class="menu-botao" aria-label="Abrir menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+<section class="screen" id="about" aria-label="Sobre o Projeto" aria-hidden="true">
 
-    <button
-      class="botao-casa"
-      data-pagina="inicio"
-      aria-label="Voltar ao menu principal">
-      <svg viewBox="0 0 24 24">
-        <path d="M3 10.5 12 3l9 7.5"></path>
-        <path d="M5.5 9.5V21h13V9.5"></path>
-        <path d="M9.5 21v-6h5v6"></path>
-      </svg>
-    </button>
-  </section>
+    <div class="page-frame">
 
-  <!-- CONTEXTO DE TRABALHO: quarta parte da imagem 1.webp -->
-  <section id="trabalho" class="pagina pagina-trabalho">
+        <img
+            class="page-image"
+            src="assets/sobre.png"
+            alt="Sobre o Projeto"
+            draggable="false"
+        >
 
-    <button class="menu-botao" aria-label="Abrir menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+        <button
+            class="hamburger-hit"
+            data-open-menu
+            aria-label="Abrir menu">
+        </button>
 
-    <button
-      class="botao-casa"
-      data-pagina="inicio"
-      aria-label="Voltar ao menu principal">
-      <svg viewBox="0 0 24 24">
-        <path d="M3 10.5 12 3l9 7.5"></path>
-        <path d="M5.5 9.5V21h13V9.5"></path>
-        <path d="M9.5 21v-6h5v6"></path>
-      </svg>
-    </button>
-  </section>
+    </div>
 
-  <!-- MENU CONTEXTUAL: usa a tua imagem 2.png -->
-  <div class="menu-contextual" aria-hidden="true">
+</section>
 
-    <button
-      class="botao-contextual botao-contextual-projeto"
-      data-pagina="projeto"
-      aria-label="Sobre o projeto">
-    </button>
 
-    <button
-      class="botao-contextual botao-contextual-materiais"
-      data-pagina="materiais"
-      aria-label="Os materiais usados no projeto">
-    </button>
+<!-- MATERIAIS -->
 
-    <button
-      class="botao-contextual botao-contextual-trabalho"
-      data-pagina="trabalho"
-      aria-label="Aplicabilidade no contexto de trabalho">
-    </button>
-  </div>
+<section class="screen" id="materials" aria-label="Os materiais necessários" aria-hidden="true">
 
-  <script>
-    const paginas = document.querySelectorAll(".pagina");
-    const botoesMenu = document.querySelectorAll(".menu-botao");
-    const botoesNavegacao = document.querySelectorAll("[data-pagina]");
-    const menuContextual = document.querySelector(".menu-contextual");
-    const paginaBranca = document.querySelector(".pagina-branca");
+    <div class="page-frame">
 
-    let paginaAtual = document.querySelector(".pagina.ativa");
-    let transicaoEmCurso = false;
+        <img
+            class="page-image"
+            src="assets/materiais.png"
+            alt="Os materiais necessários"
+            draggable="false"
+        >
 
-    function abrirMenu() {
-      menuContextual.classList.add("aberto");
-      menuContextual.setAttribute("aria-hidden", "false");
+        <button
+            class="hamburger-hit"
+            data-open-menu
+            aria-label="Abrir menu">
+        </button>
 
-      botoesMenu.forEach((botao) => {
-        botao.classList.add("aberto");
-      });
-    }
+    </div>
 
-    function fecharMenu() {
-      menuContextual.classList.remove("aberto");
-      menuContextual.setAttribute("aria-hidden", "true");
+</section>
 
-      botoesMenu.forEach((botao) => {
-        botao.classList.remove("aberto");
-      });
-    }
 
-    function iniciarEfeitoPagina() {
-      paginaBranca.classList.remove("virar");
+<!-- APLICABILIDADE NO CONTEXTO DE TRABALHO -->
 
-      /*
-        Reinicia a animação para que o efeito
-        funcione em todos os cliques.
-      */
-      void paginaBranca.offsetWidth;
+<section class="screen" id="work" aria-label="Aplicabilidade no contexto de Trabalho" aria-hidden="true">
 
-      paginaBranca.classList.add("virar");
-    }
+    <div class="page-frame">
 
-    function mudarPagina(idPagina) {
-      if (transicaoEmCurso) return;
+        <img
+            class="page-image"
+            src="assets/trabalho.png"
+            alt="Aplicabilidade no contexto de Trabalho"
+            draggable="false"
+        >
 
-      const novaPagina = document.getElementById(idPagina);
+        <button
+            class="hamburger-hit"
+            data-open-menu
+            aria-label="Abrir menu">
+        </button>
 
-      if (!novaPagina || novaPagina === paginaAtual) {
-        fecharMenu();
-        return;
-      }
+    </div>
 
-      transicaoEmCurso = true;
-      fecharMenu();
-      iniciarEfeitoPagina();
+</section>
 
-      /*
-        A página muda enquanto a folha branca
-        está no meio da rotação.
-      */
-      setTimeout(() => {
-        paginaAtual.classList.remove("ativa");
-        paginaAtual.classList.add("sai");
 
-        novaPagina.classList.remove("sai");
-        novaPagina.classList.add("ativa");
+<!-- MENU SEGUIMOS NO CAMINHO -->
 
-        paginaAtual = novaPagina;
-      }, 470);
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
 
-      setTimeout(() => {
-        paginas.forEach((pagina) => {
-          if (pagina !== paginaAtual) {
-            pagina.classList.remove("sai");
-          }
+    <div class="menu-frame">
+
+        <img
+            class="menu-image"
+            src="assets/menu.png"
+            alt="Seguimos no caminho"
+            draggable="false"
+        >
+
+        <button
+            class="menu-hit menu-about"
+            data-menu-go="about"
+            aria-label="Sobre o projeto">
+        </button>
+
+        <button
+            class="menu-hit menu-materials"
+            data-menu-go="materials"
+            aria-label="Os materiais usados no projeto">
+        </button>
+
+        <button
+            class="menu-hit menu-work"
+            data-menu-go="work"
+            aria-label="Aplicabilidade no contexto de trabalho">
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- FEUILLE BLANCHE -->
+
+<div class="book-turn" id="bookTurn" aria-hidden="true">
+    <div class="paper"></div>
+</div>
+
+
+<!-- PORTES DE TRANSITION -->
+
+<div class="door-transition" id="doorTransition" aria-hidden="true">
+
+    <div class="door left"></div>
+    <div class="door right"></div>
+
+</div>
+
+
+<script>
+
+(() => {
+
+    const screens = {
+        home: document.getElementById('home'),
+        about: document.getElementById('about'),
+        materials: document.getElementById('materials'),
+        work: document.getElementById('work')
+    };
+
+    const menu = document.getElementById('menuOverlay');
+    const bookTurn = document.getElementById('bookTurn');
+    const doorTransition = document.getElementById('doorTransition');
+
+    let currentPage = 'home';
+    let busy = false;
+
+
+    /* AFFICHER UNE PAGE */
+
+    function showPage(name) {
+
+        if (!screens[name]) return;
+
+        Object.entries(screens).forEach(([key, element]) => {
+
+            const active = key === name;
+
+            element.classList.toggle('active', active);
+
+            element.setAttribute(
+                'aria-hidden',
+                String(!active)
+            );
+
         });
 
-        paginaBranca.classList.remove("virar");
-        transicaoEmCurso = false;
-      }, 1050);
+        currentPage = name;
+
     }
 
-    botoesMenu.forEach((botao) => {
-      botao.addEventListener("click", () => {
-        if (menuContextual.classList.contains("aberto")) {
-          fecharMenu();
-        } else {
-          abrirMenu();
+
+    /* OUVRIR LE MENU */
+
+    function openMenu() {
+
+        if (busy) return;
+
+        menu.classList.add('open');
+
+        menu.setAttribute('aria-hidden', 'false');
+
+    }
+
+
+    /* FERMER LE MENU */
+
+    function closeMenu() {
+
+        menu.classList.remove('open');
+
+        menu.setAttribute('aria-hidden', 'true');
+
+    }
+
+
+    /* TRANSITION DEPUIS L'ACCUEIL */
+
+    function enterFromHome(destination) {
+
+        if (
+            busy ||
+            !screens[destination] ||
+            destination === currentPage
+        ) return;
+
+        busy = true;
+
+        showPage(destination);
+
+        doorTransition.classList.remove('active');
+
+        void doorTransition.offsetWidth;
+
+        doorTransition.classList.add('active');
+
+        window.setTimeout(() => {
+
+            doorTransition.classList.remove('active');
+
+            busy = false;
+
+        }, 820);
+
+    }
+
+
+    /* TRANSITION DEPUIS LE MENU */
+
+    function enterFromMenu(destination) {
+
+        if (busy || !screens[destination]) return;
+
+        if (destination === currentPage) {
+
+            closeMenu();
+
+            return;
+
         }
-      });
+
+        busy = true;
+
+        closeMenu();
+
+        showPage(destination);
+
+        bookTurn.classList.remove('active');
+
+        void bookTurn.offsetWidth;
+
+        bookTurn.classList.add('active');
+
+        window.setTimeout(() => {
+
+            bookTurn.classList.remove('active');
+
+            busy = false;
+
+        }, 980);
+
+    }
+
+
+    /* BOUTONS DE L'ACCUEIL */
+
+    document.querySelectorAll('[data-home-go]').forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            enterFromHome(button.dataset.homeGo);
+
+        });
+
     });
 
-    botoesNavegacao.forEach((botao) => {
-      botao.addEventListener("click", () => {
-        mudarPagina(botao.dataset.pagina);
-      });
+
+    /* BOUTONS DU MENU HAMBURGER */
+
+    document.querySelectorAll('[data-open-menu]').forEach(button => {
+
+        button.addEventListener('click', openMenu);
+
     });
 
-    document.addEventListener("keydown", (evento) => {
-      if (evento.key === "Escape") {
-        fecharMenu();
-      }
+
+    /* OPTIONS DU MENU */
+
+    document.querySelectorAll('[data-menu-go]').forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            enterFromMenu(button.dataset.menuGo);
+
+        });
+
     });
-  </script>
+
+
+    /* FERMER AVEC ESC */
+
+    document.addEventListener('keydown', event => {
+
+        if (
+            event.key === 'Escape' &&
+            menu.classList.contains('open')
+        ) {
+
+            closeMenu();
+
+        }
+
+    });
+
+
+    /* FERMER EN CLIQUANT SUR LA PARTIE GAUCHE */
+
+    menu.addEventListener('click', event => {
+
+        const frame = menu.querySelector('.menu-frame');
+
+        if (event.target === menu) {
+
+            closeMenu();
+
+        } else if (event.target === frame.querySelector('.menu-image')) {
+
+            const rect = frame.getBoundingClientRect();
+
+            const x = event.clientX - rect.left;
+
+            if (x < rect.width * 0.48) {
+
+                closeMenu();
+
+            }
+
+        }
+
+    });
+
+
+    /* DÉMARRAGE */
+
+    showPage('home');
+
+})();
+
+</script>
+
 </body>
 </html>
-```
