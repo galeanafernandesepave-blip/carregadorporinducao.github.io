@@ -4,37 +4,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#000000">
 <title>O meu projeto PAP</title>
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 html, body {
     width: 100%;
     height: 100%;
-    margin: 0;
     overflow: hidden;
     background: #000;
-}
-
-body {
     font-family: Arial, sans-serif;
-    user-select: none;
 }
 
-/* PAGES ORIGINALES */
+/* PAGES */
 
 .screen {
     position: fixed;
     inset: 0;
     display: none;
-    width: 100vw;
-    height: 100vh;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     background: #000;
 }
@@ -43,7 +39,7 @@ body {
     display: flex;
 }
 
-/* Format original des pages : 910 x 512 */
+/* IMAGES ORIGINALES */
 
 .page-frame {
     position: relative;
@@ -54,22 +50,21 @@ body {
 }
 
 .page-image {
-    display: block;
     width: 100%;
     height: 100%;
+    display: block;
     object-fit: contain;
     object-position: center;
     pointer-events: none;
 }
 
-/* BOUTONS DE LA PAGE PRINCIPALE */
+/* BOUTONS ACCUEIL */
 
 .home-hit {
     position: absolute;
     z-index: 3;
-    border: 0;
-    padding: 0;
     background: transparent;
+    border: none;
     cursor: pointer;
 }
 
@@ -98,34 +93,30 @@ body {
 
 .hamburger-hit {
     position: absolute;
-    z-index: 4;
-    left: 0.4%;
-    top: 0.8%;
-    width: 5.2%;
-    height: 6.3%;
-    border: 0;
-    padding: 0;
+    z-index: 5;
+    left: 0;
+    top: 0;
+    width: 6%;
+    height: 8%;
     background: transparent;
+    border: none;
     cursor: pointer;
 }
 
-/* MENU SEGUIMOS NO CAMINHO */
+/* MENU */
 
 .menu-overlay {
     position: fixed;
     inset: 0;
     z-index: 20;
     display: flex;
-    width: 100vw;
-    height: 100vh;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
     background: #000;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 220ms ease, visibility 220ms ease;
+    transition: opacity .2s ease;
 }
 
 .menu-overlay.open {
@@ -133,8 +124,6 @@ body {
     visibility: visible;
     pointer-events: auto;
 }
-
-/* Format original du menu : 1366 x 768 */
 
 .menu-frame {
     position: relative;
@@ -149,102 +138,41 @@ body {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    object-position: center;
     pointer-events: none;
 }
 
-/* BOUTONS INVISIBLES DU MENU */
+/* BOUTONS MENU */
 
 .menu-hit {
     position: absolute;
-    z-index: 2;
-    border: 0;
-    padding: 0;
+    z-index: 3;
     background: transparent;
+    border: none;
     cursor: pointer;
 }
 
 .menu-about {
-    left: 65.9%;
-    top: 19%;
-    width: 21.3%;
-    height: 7.8%;
-}
-
-.menu-materials {
-    left: 66.1%;
-    top: 37.9%;
-    width: 21.4%;
-    height: 9%;
-}
-
-.menu-work {
-    left: 66.5%;
-    top: 57.4%;
-    width: 20%;
+    left: 65.5%;
+    top: 18.3%;
+    width: 22.5%;
     height: 8.5%;
 }
 
-/* FOCUS CLAVIER */
-
-.home-hit:focus-visible,
-.menu-hit:focus-visible,
-.hamburger-hit:focus-visible {
-    outline: 2px solid white;
-    outline-offset: 3px;
-    border-radius: 30px;
+.menu-materials {
+    left: 65.7%;
+    top: 37.4%;
+    width: 22.3%;
+    height: 10%;
 }
 
-/* PAGE BLANCHE QUI TOURNE */
-
-.book-turn {
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    display: none;
-    perspective: 1800px;
-    pointer-events: none;
-    overflow: hidden;
+.menu-work {
+    left: 66.2%;
+    top: 56.9%;
+    width: 21%;
+    height: 9.5%;
 }
 
-.book-turn.active {
-    display: block;
-}
-
-.paper {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        #e7e7e7 0%,
-        #fff 5%,
-        #fff 92%,
-        #e8e8e8 100%
-    );
-    transform-origin: left center;
-    backface-visibility: hidden;
-    box-shadow: 12px 0 32px rgba(0,0,0,.18);
-}
-
-.book-turn.active .paper {
-    animation: turnPaper 950ms cubic-bezier(.68,0,.32,1) forwards;
-}
-
-@keyframes turnPaper {
-    0% {
-        transform: rotateY(0deg);
-    }
-
-    40% {
-        transform: rotateY(-32deg);
-    }
-
-    100% {
-        transform: rotateY(-180deg);
-    }
-}
-
-/* TRANSITION DEPUIS LA PAGE PRINCIPALE */
+/* TRANSITION BLEUE DE L'ACCUEIL */
 
 .door-transition {
     position: fixed;
@@ -263,46 +191,35 @@ body {
     width: 50%;
     height: 100%;
     background: linear-gradient(135deg, #2874d6, #071947);
-    border-color: rgba(255,255,255,.25);
-    border-style: solid;
-    border-width: 0;
 }
 
 .door.left {
-    border-right-width: 1px;
+    border-right: 1px solid rgba(255,255,255,.25);
 }
 
 .door.right {
-    border-left-width: 1px;
+    border-left: 1px solid rgba(255,255,255,.25);
 }
 
 .door-transition.active .door.left {
-    animation: doorLeft 780ms cubic-bezier(.7,0,.3,1) forwards;
+    animation: openLeft .75s ease-in-out forwards;
 }
 
 .door-transition.active .door.right {
-    animation: doorRight 780ms cubic-bezier(.7,0,.3,1) forwards;
+    animation: openRight .75s ease-in-out forwards;
 }
 
-@keyframes doorLeft {
-    to {
-        transform: translateX(-101%);
-    }
+@keyframes openLeft {
+    to { transform: translateX(-101%); }
 }
 
-@keyframes doorRight {
-    to {
-        transform: translateX(101%);
-    }
+@keyframes openRight {
+    to { transform: translateX(101%); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 1ms !important;
-        transition-duration: 1ms !important;
-    }
+button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
 }
 </style>
 </head>
@@ -315,30 +232,21 @@ body {
 
     <div class="page-frame">
 
-        <img
-            class="page-image"
-            src="assets/accueil.png"
-            alt="O meu projeto PAP"
-            draggable="false"
-        >
+        <img class="page-image"
+             src="./assets/accueil.png"
+             alt="O meu projeto PAP">
 
-        <button
-            class="home-hit home-materials"
-            data-home-go="materials"
-            aria-label="Os materiais usados no projeto">
-        </button>
+        <button class="home-hit home-materials"
+                data-home-go="materials"
+                aria-label="Os materiais usados no projeto"></button>
 
-        <button
-            class="home-hit home-about"
-            data-home-go="about"
-            aria-label="Sobre o projeto">
-        </button>
+        <button class="home-hit home-about"
+                data-home-go="about"
+                aria-label="Sobre o projeto"></button>
 
-        <button
-            class="home-hit home-work"
-            data-home-go="work"
-            aria-label="Aplicabilidade no contexto de trabalho">
-        </button>
+        <button class="home-hit home-work"
+                data-home-go="work"
+                aria-label="Aplicabilidade no contexto de trabalho"></button>
 
     </div>
 
@@ -347,22 +255,17 @@ body {
 
 <!-- SOBRE O PROJETO -->
 
-<section class="screen" id="about" aria-hidden="true">
+<section class="screen" id="about">
 
     <div class="page-frame">
 
-        <img
-            class="page-image"
-            src="assets/sobre.png"
-            alt="Sobre o Projeto"
-            draggable="false"
-        >
+        <img class="page-image"
+             src="./assets/sobre.png"
+             alt="Sobre o Projeto">
 
-        <button
-            class="hamburger-hit"
-            data-open-menu
-            aria-label="Abrir menu">
-        </button>
+        <button class="hamburger-hit"
+                data-open-menu
+                aria-label="Abrir menu"></button>
 
     </div>
 
@@ -371,22 +274,17 @@ body {
 
 <!-- MATERIAIS -->
 
-<section class="screen" id="materials" aria-hidden="true">
+<section class="screen" id="materials">
 
     <div class="page-frame">
 
-        <img
-            class="page-image"
-            src="assets/materiais.png"
-            alt="Os materiais necessários"
-            draggable="false"
-        >
+        <img class="page-image"
+             src="./assets/materiais.png"
+             alt="Os materiais necessários">
 
-        <button
-            class="hamburger-hit"
-            data-open-menu
-            aria-label="Abrir menu">
-        </button>
+        <button class="hamburger-hit"
+                data-open-menu
+                aria-label="Abrir menu"></button>
 
     </div>
 
@@ -395,22 +293,17 @@ body {
 
 <!-- APLICABILIDADE -->
 
-<section class="screen" id="work" aria-hidden="true">
+<section class="screen" id="work">
 
     <div class="page-frame">
 
-        <img
-            class="page-image"
-            src="assets/trabalho.png"
-            alt="Aplicabilidade no contexto de Trabalho"
-            draggable="false"
-        >
+        <img class="page-image"
+             src="./assets/trabalho.png"
+             alt="Aplicabilidade no contexto de Trabalho">
 
-        <button
-            class="hamburger-hit"
-            data-open-menu
-            aria-label="Abrir menu">
-        </button>
+        <button class="hamburger-hit"
+                data-open-menu
+                aria-label="Abrir menu"></button>
 
     </div>
 
@@ -419,240 +312,163 @@ body {
 
 <!-- MENU SEGUIMOS NO CAMINHO -->
 
-<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+<div class="menu-overlay" id="menuOverlay">
 
     <div class="menu-frame">
 
-        <img
-            class="menu-image"
-            src="assets/menu.png"
-            alt="Seguimos no caminho"
-            draggable="false"
-        >
+        <img class="menu-image"
+             src="./assets/menu.png"
+             alt="Seguimos no caminho">
 
-        <button
-            class="menu-hit menu-about"
-            data-menu-go="about"
-            aria-label="Sobre o projeto">
-        </button>
+        <button class="menu-hit menu-about"
+                data-menu-go="about"
+                aria-label="Sobre o projeto"></button>
 
-        <button
-            class="menu-hit menu-materials"
-            data-menu-go="materials"
-            aria-label="Os materiais usados no projeto">
-        </button>
+        <button class="menu-hit menu-materials"
+                data-menu-go="materials"
+                aria-label="Os materiais usados no projeto"></button>
 
-        <button
-            class="menu-hit menu-work"
-            data-menu-go="work"
-            aria-label="Aplicabilidade no contexto de trabalho">
-        </button>
+        <button class="menu-hit menu-work"
+                data-menu-go="work"
+                aria-label="Aplicabilidade no contexto de trabalho"></button>
 
     </div>
 
 </div>
 
 
-<!-- FEUILLE BLANCHE -->
+<!-- TRANSITION ACCUEIL -->
 
-<div class="book-turn" id="bookTurn" aria-hidden="true">
-    <div class="paper"></div>
-</div>
-
-
-<!-- PORTES DE TRANSITION -->
-
-<div class="door-transition" id="doorTransition" aria-hidden="true">
-
+<div class="door-transition" id="doorTransition">
     <div class="door left"></div>
     <div class="door right"></div>
-
 </div>
 
 
 <script>
-
 (() => {
 
-    const screens = {
-        home: document.getElementById('home'),
-        about: document.getElementById('about'),
-        materials: document.getElementById('materials'),
-        work: document.getElementById('work')
+    const pages = {
+        home: document.getElementById("home"),
+        about: document.getElementById("about"),
+        materials: document.getElementById("materials"),
+        work: document.getElementById("work")
     };
 
-    const menu = document.getElementById('menuOverlay');
-    const bookTurn = document.getElementById('bookTurn');
-    const doorTransition = document.getElementById('doorTransition');
+    const menu = document.getElementById("menuOverlay");
+    const doors = document.getElementById("doorTransition");
 
-    let currentPage = 'home';
-    let busy = false;
-
+    let currentPage = "home";
+    let animating = false;
 
     /* AFFICHER UNE PAGE */
 
     function showPage(name) {
 
-        if (!screens[name]) return;
+        if (!pages[name]) return;
 
-        Object.entries(screens).forEach(([key, element]) => {
-
-            const active = key === name;
-
-            element.classList.toggle('active', active);
-
-            element.setAttribute(
-                'aria-hidden',
-                String(!active)
-            );
-
+        Object.entries(pages).forEach(([key, page]) => {
+            page.classList.toggle("active", key === name);
         });
 
         currentPage = name;
     }
 
-
     /* OUVRIR LE MENU */
 
     function openMenu() {
-
-        if (busy) return;
-
-        menu.classList.add('open');
-        menu.setAttribute('aria-hidden', 'false');
-
+        if (animating) return;
+        menu.classList.add("open");
     }
-
 
     /* FERMER LE MENU */
 
     function closeMenu() {
-
-        menu.classList.remove('open');
-        menu.setAttribute('aria-hidden', 'true');
-
+        menu.classList.remove("open");
     }
 
+    /* TRANSITION DE L'ACCUEIL */
 
-    /* TRANSITION DEPUIS L'ACCUEIL */
-
-    function enterFromHome(destination) {
+    function fromHome(destination) {
 
         if (
-            busy ||
-            !screens[destination] ||
-            destination === currentPage
+            animating ||
+            !pages[destination] ||
+            currentPage === destination
         ) return;
 
-        busy = true;
+        animating = true;
 
         showPage(destination);
 
-        doorTransition.classList.remove('active');
+        doors.classList.remove("active");
+        void doors.offsetWidth;
+        doors.classList.add("active");
 
-        void doorTransition.offsetWidth;
-
-        doorTransition.classList.add('active');
-
-        window.setTimeout(() => {
-
-            doorTransition.classList.remove('active');
-            busy = false;
-
-        }, 820);
-
+        setTimeout(() => {
+            doors.classList.remove("active");
+            animating = false;
+        }, 780);
     }
 
+    /* NAVIGATION DU MENU SANS TRANSITION BLANCHE */
 
-    /* TRANSITION DEPUIS LE MENU */
+    function fromMenu(destination) {
 
-    function enterFromMenu(destination) {
-
-        if (busy || !screens[destination]) return;
-
-        if (destination === currentPage) {
-            closeMenu();
-            return;
-        }
-
-        busy = true;
+        if (animating || !pages[destination]) return;
 
         closeMenu();
 
+        if (destination === currentPage) return;
+
         showPage(destination);
-
-        bookTurn.classList.remove('active');
-
-        void bookTurn.offsetWidth;
-
-        bookTurn.classList.add('active');
-
-        window.setTimeout(() => {
-
-            bookTurn.classList.remove('active');
-            busy = false;
-
-        }, 980);
-
     }
 
+    /* BOUTONS ACCUEIL */
 
-    /* BOUTONS DE L'ACCUEIL */
+    document.querySelectorAll("[data-home-go]").forEach(button => {
 
-    document.querySelectorAll('[data-home-go]').forEach(button => {
-
-        button.addEventListener('click', () => {
-
-            enterFromHome(button.dataset.homeGo);
-
+        button.addEventListener("click", () => {
+            fromHome(button.dataset.homeGo);
         });
 
     });
-
 
     /* MENU HAMBURGER */
 
-    document.querySelectorAll('[data-open-menu]').forEach(button => {
+    document.querySelectorAll("[data-open-menu]").forEach(button => {
 
-        button.addEventListener('click', openMenu);
+        button.addEventListener("click", openMenu);
 
     });
 
-
     /* OPTIONS DU MENU */
 
-    document.querySelectorAll('[data-menu-go]').forEach(button => {
+    document.querySelectorAll("[data-menu-go]").forEach(button => {
 
-        button.addEventListener('click', () => {
-
-            enterFromMenu(button.dataset.menuGo);
-
+        button.addEventListener("click", () => {
+            fromMenu(button.dataset.menuGo);
         });
 
     });
 
+    /* TOUCHE ESCAPE */
 
-    /* FERMER AVEC ESC */
+    document.addEventListener("keydown", event => {
 
-    document.addEventListener('keydown', event => {
-
-        if (
-            event.key === 'Escape' &&
-            menu.classList.contains('open')
-        ) {
+        if (event.key === "Escape") {
             closeMenu();
         }
 
     });
 
+    /* FERMER EN CLIQUANT À GAUCHE */
 
-    /* FERMER EN CLIQUANT SUR LA PARTIE GAUCHE */
+    menu.addEventListener("click", event => {
 
-    menu.addEventListener('click', event => {
+        if (event.target.closest("[data-menu-go]")) return;
 
-        if (event.target.closest('[data-menu-go]')) return;
-
-        const frame = menu.querySelector('.menu-frame');
+        const frame = menu.querySelector(".menu-frame");
         const rect = frame.getBoundingClientRect();
         const x = event.clientX - rect.left;
 
@@ -665,13 +481,11 @@ body {
 
     });
 
-
     /* DÉMARRAGE */
 
-    showPage('home');
+    showPage("home");
 
 })();
-
 </script>
 
 </body>
